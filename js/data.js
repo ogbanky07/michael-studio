@@ -520,7 +520,8 @@ window.SITE = {
      While this list is empty, the site shows a link to your
      freelance profile instead, so no fake reviews appear.
 
-     { name: "Client name", meta: "Country · Project type", text: "Their review text." }
+     { name: "Client name", service: "Project type", text: "Their review text.", photo: "img/client-name.jpg" }
+     (photo is optional. Without it the card shows their first letter.)
   */
   reviews: [],
 

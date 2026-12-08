@@ -572,60 +572,66 @@
     return { isOpen: () => modal.classList.contains('open'), close, prev: () => fill(cur - 1), next: () => fill(cur + 1) };
   }
 
-  /* ---------- Reviews ---------- */
+  /* ---------- Reviews: moving wall of cards, each with a small headshot slot ---------- */
   function reviews() {
-    if (!$('#reviewsBox')) return;
-    const box = $('#reviewsBox'), list = S.reviews || [];
-    const stars = (n) => Array.from({ length: n }, () => ic('star')).join('');
-    if (!list.length || list.length >= 3) {
-      box.innerHTML = `<div id="wall"></div>
-        <div class="wall-cta reveal">${list.length ? '' : '<p>These spots are empty on purpose. I would rather show you real words from real clients than write fake ones. Ask me and I will put you in touch with people I have worked for.</p>'}
-        <a class="btn btn-primary" data-wa>${list.length ? 'Talk to me' : 'Ask for references'}${ic('arrow-ur')}</a></div>`;
-      wireLinks();
-      return;
-    }
-    let i = 0, start = performance.now(), hover = false;
-    const DUR = 7000;
-    box.innerHTML = `<div class="rv reveal">
-      <div class="rv-side">
-        <div class="rv-arrows"><button id="rvPrev" aria-label="Previous review">${ic('chev-l')}</button><button id="rvNext" aria-label="Next review">${ic('chev-r')}</button></div>
-        <div class="rv-next"><small>Next up</small><div><span class="rv-av" id="rvNAv"></span><span><b id="rvNName"></b><span id="rvNMeta"></span></span></div></div>
-      </div>
-      <div class="rv-main">
-        <div class="rv-stars" id="rvStars"></div>
-        <p class="rv-text" id="rvText"></p>
-        <div class="rv-who"><span class="rv-av" id="rvAv"></span><div><b id="rvName"></b><span id="rvMeta"></span></div></div>
-        <div class="rv-prog"><span id="rvCount"></span><div><i id="rvBar"></i></div></div>
-      </div></div>`;
-    const show = (n, animate) => {
-      i = (n + list.length) % list.length;
-      const r = list[i], nx = list[(i + 1) % list.length];
-      const apply = () => {
-        $('#rvStars').innerHTML = stars(r.stars || 5);
-        $('#rvText').textContent = '“' + r.text + '”';
-        $('#rvName').textContent = r.name; $('#rvMeta').textContent = r.meta || '';
-        $('#rvAv').textContent = (r.name || '?').charAt(0).toUpperCase();
-        $('#rvNName').textContent = nx.name; $('#rvNMeta').textContent = nx.meta || '';
-        $('#rvNAv').textContent = (nx.name || '?').charAt(0).toUpperCase();
-        $('#rvCount').textContent = `${i + 1} / ${list.length}`;
-        $('#rvText').classList.remove('swap');
-      };
-      if (animate && !reduce) { $('#rvText').classList.add('swap'); setTimeout(apply, 280); } else apply();
-      start = performance.now();
+    const box = $('#reviewsBox');
+    if (!box) return;
+    const list = (S.reviews || []).filter((r) => r && r.text);
+    const camera = '<svg class="rvc-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3l1.6-2.2h6.8L17 8.5h3v10H4z"/><circle cx="12" cy="13.3" r="3.1"/></svg>';
+    const starRow = (n) => Array.from({ length: n }, (_, i) => `<i style="--s:${i}">${ic('star')}</i>`).join('');
+    const avatar = (r) => {
+      if (r.photo) return `<span class="rvc-av"><img src="${esc(r.photo)}" alt="" loading="lazy" decoding="async"></span>`;
+      if (r.name) return `<span class="rvc-av"><b>${esc(r.name.trim().charAt(0).toUpperCase())}</b></span>`;
+      return `<span class="rvc-av empty">${camera}</span>`;
     };
-    show(0, false);
-    $('#rvPrev').addEventListener('click', () => show(i - 1, true));
-    $('#rvNext').addEventListener('click', () => show(i + 1, true));
-    box.addEventListener('pointerenter', () => { hover = true; });
-    box.addEventListener('pointerleave', () => { hover = false; start = performance.now(); });
-    (function loop(now) {
-      if (!hover && !document.hidden && !reduce) {
-        const p = (now - start) / DUR;
-        $('#rvBar').style.width = clamp(p, 0, 1) * 100 + '%';
-        if (p >= 1) show(i + 1, true);
-      }
-      requestAnimationFrame(loop);
-    })(performance.now());
+    const slots = list.length
+      ? list
+      : (S.services || []).slice(0, 10).map((s) => ({ empty: true, label: s.title }));
+    const card = (r, i) => r.empty
+      ? `<article class="rvc empty" style="--i:${i}">
+           <header>${avatar({})}<span class="rvc-who"><b>Your name</b><small>${esc(r.label)}</small></span></header>
+           <div class="rvc-stars">${starRow(5)}</div>
+           <p>A real review from a real client goes here.</p>
+           <footer>Your headshot goes in the circle</footer>
+         </article>`
+      : `<article class="rvc" style="--i:${i}">
+           <header>${avatar(r)}<span class="rvc-who"><b>${esc(r.name || '')}</b><small>${esc(r.service || r.meta || r.role || '')}</small></span></header>
+           <div class="rvc-stars">${starRow(Math.max(1, Math.min(5, r.stars || 5)))}</div>
+           <p>${esc(r.text)}</p>
+         </article>`;
+    const html = slots.map(card).join('');
+    const rowB = slots.slice().reverse().map((r, i) => card(r, i + 3)).join('');
+
+    const big = list.length
+      ? `<div class="rvf-av">${avatar(list[0])}</div>
+         <div class="rvf-stars">${starRow(Math.max(1, Math.min(5, list[0].stars || 5)))}</div>
+         <p class="rvf-q">${esc(list[0].text)}</p>
+         <p class="rvf-by"><b>${esc(list[0].name || '')}</b> ${esc(list[0].service || list[0].meta || '')}</p>
+         <a class="btn btn-primary" data-wa>Talk to me${ic('arrow-ur')}</a>`
+      : `<div class="rvf-av"><span class="rvc-av empty big">${camera}</span></div>
+         <div class="rvf-stars">${starRow(5)}</div>
+         <h3 class="rvf-q">Your words could be right here.</h3>
+         <p class="rvf-by">These spots are empty on purpose. I would rather show you real words from real clients than write fake ones. Ask me and I will put you in touch with people I have worked for.</p>
+         <div class="rvf-btns"><a class="btn btn-primary" data-wa>Ask for references${ic('arrow-ur')}</a><a class="btn btn-glass" href="#book-call">Book a call</a></div>`;
+
+    box.innerHTML = `<div class="rvw" aria-label="Client reviews">
+        <div class="rvw-row a">${html}${html}</div>
+        <div class="rvw-row b">${rowB}${rowB}</div>
+      </div>
+      <div class="wrap">
+        <div class="rvf reveal${list.length ? '' : ' is-empty'}">
+          <i class="rvf-fl f1">${ic('star')}</i><i class="rvf-fl f2">${ic('star')}</i><i class="rvf-fl f3">${ic('star')}</i><i class="rvf-fl f4">${ic('star')}</i><i class="rvf-fl f5">${ic('star')}</i>
+          <span class="rvf-badge">Real reviews only</span>
+          <div class="rvf-art" data-art="sign" aria-hidden="true"></div>
+          <div class="rvf-body">${big}</div>
+        </div>
+      </div>`;
+    wireLinks();
+    if (window.ART && ART.init) ART.init();
+    const sec = $('#reviews');
+    if (sec && 'IntersectionObserver' in window) {
+      new IntersectionObserver((en) => sec.classList.toggle('rv-on', en[0].isIntersecting), { rootMargin: '120px' }).observe(sec);
+    } else if (sec) sec.classList.add('rv-on');
   }
 
   /* ---------- Theme ---------- */
