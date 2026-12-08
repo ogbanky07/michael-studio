@@ -116,4 +116,51 @@
     });
     obs.observe(ind, { attributes: true, attributeFilter: ['style'] });
   }
+
+  /* 6. the menu button is a little house. Click it and the door swings open, then the menu comes in */
+  var burger = document.getElementById('burger'), mn = document.getElementById('mnav');
+  if (burger && mn) {
+    var HOUSE = '<svg class="hs" viewBox="0 0 100 112" aria-hidden="true" focusable="false">' +
+      '<defs>' +
+      '<linearGradient id="hsRoof" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b7bff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>' +
+      '<linearGradient id="hsWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a43b8"/><stop offset="1" stop-color="#231d6e"/></linearGradient>' +
+      '<linearGradient id="hsDoor" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e29a4e"/><stop offset="1" stop-color="#a45a24"/></linearGradient>' +
+      '<linearGradient id="hsIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c9"/><stop offset="1" stop-color="#ffb454"/></linearGradient>' +
+      '<linearGradient id="hsSp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></linearGradient>' +
+      '<radialGradient id="hsAu" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7c5cff" stop-opacity=".55"/><stop offset="1" stop-color="#7c5cff" stop-opacity="0"/></radialGradient>' +
+      '</defs>' +
+      '<circle class="hs-aura" cx="50" cy="62" r="50" fill="url(#hsAu)"/>' +
+      '<ellipse cx="50" cy="106" rx="36" ry="4" fill="rgba(0,0,0,.38)"/>' +
+      '<polygon class="hs-spill" points="41,100 59,100 80,112 20,112" fill="url(#hsSp)"/>' +
+      '<g class="hs-chim"><rect x="68" y="17" width="9" height="26" fill="#3a2f78"/><rect x="66" y="14" width="13" height="5" rx="1.5" fill="#5a4bc8"/>' +
+      '<circle class="hs-smk s1" cx="72.5" cy="10" r="3.2" fill="rgba(255,255,255,.7)"/><circle class="hs-smk s2" cx="72.5" cy="10" r="3.2" fill="rgba(255,255,255,.7)"/><circle class="hs-smk s3" cx="72.5" cy="10" r="3.2" fill="rgba(255,255,255,.7)"/></g>' +
+      '<rect x="16" y="46" width="68" height="56" rx="3" fill="url(#hsWall)" stroke="rgba(255,255,255,.28)" stroke-width="1.2"/>' +
+      '<polygon points="5,52 50,12 95,52" fill="url(#hsRoof)"/>' +
+      '<path d="M23 42H77M33 32H67" stroke="rgba(255,255,255,.2)" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<polyline points="5,52 50,12 95,52" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<rect x="3" y="50" width="94" height="5" rx="2.5" fill="#3f33b5"/>' +
+      '<circle class="hs-win" cx="50" cy="34" r="5.2" fill="#ffe9a0"/>' +
+      '<g class="hs-win"><rect x="22" y="62" width="15" height="15" rx="2" fill="#ffe9a0"/><path d="M29.5 62v15M22 69.5h15" stroke="#231d6e" stroke-width="1.4"/>' +
+      '<rect x="63" y="62" width="15" height="15" rx="2" fill="#ffe9a0"/><path d="M70.5 62v15M63 69.5h15" stroke="#231d6e" stroke-width="1.4"/></g>' +
+      '<rect x="40" y="64" width="20" height="38" rx="2.5" fill="#120d3d"/>' +
+      '<rect class="hs-in" x="41.5" y="65.5" width="17" height="36.5" fill="url(#hsIn)"/>' +
+      '<g class="hs-door"><rect x="41.5" y="65.5" width="17" height="36.5" fill="url(#hsDoor)"/><rect x="44" y="69" width="12" height="12" rx="1.5" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/><rect x="44" y="85" width="12" height="13" rx="1.5" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/><circle cx="55" cy="84" r="1.7" fill="#ffd978"/></g>' +
+      '<rect x="37" y="101" width="26" height="3.5" rx="1.7" fill="#8fa3ff"/>' +
+      '</svg>';
+    burger.insertAdjacentHTML('afterbegin', HOUSE);
+    burger.classList.add('hs-on');
+    var wait = false;
+    burger.addEventListener('click', function (e) {
+      if (burger._go) { burger._go = false; return; }
+      if (mn.classList.contains('open')) return;
+      e.stopImmediatePropagation(); e.preventDefault();
+      if (wait) return;
+      wait = true;
+      burger.classList.add('door-open');
+      setTimeout(function () { wait = false; burger._go = true; burger.click(); }, reduce ? 0 : 620);
+    }, true);
+    new MutationObserver(function () {
+      if (burger.getAttribute('aria-expanded') !== 'true') setTimeout(function () { if (!mn.classList.contains('open')) burger.classList.remove('door-open'); }, 350);
+    }).observe(burger, { attributes: true, attributeFilter: ['aria-expanded'] });
+  }
 })();

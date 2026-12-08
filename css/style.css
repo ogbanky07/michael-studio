@@ -2177,3 +2177,52 @@ body{font-size:15px;line-height:1.6}
   .tp-glow{left:-70px;top:150px;width:320px;height:320px}
   .tp-c{width:240px;min-height:90px}
 }
+
+/* =====================================================================
+   v17 THE HOUSE MENU BUTTON: a little house, the door opens, then the menu
+   ===================================================================== */
+#burger.hs-on .bg-l{display:none}
+#burger.hs-on::before{display:none}
+#burger.hs-on{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:0;border:0;background:none;box-shadow:none;border-radius:0;animation:none;-webkit-backdrop-filter:none;backdrop-filter:none;cursor:pointer}
+#burger.hs-on .hs{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 10px 18px rgba(80,60,200,.45));transition:transform .5s cubic-bezier(.34,1.5,.5,1)}
+#burger.hs-on::after{content:"Menu";position:relative;padding:5px 14px 5px;border-radius:999px;background:var(--grad);color:#fff;font:700 .74rem/1 var(--f-head);letter-spacing:.04em;box-shadow:0 8px 18px -8px rgba(124,92,255,.9)}
+#burger.hs-on[aria-expanded="true"]::after{content:"Close"}
+.hs-aura{animation:hsAura 3.2s ease-in-out infinite;transform-origin:50px 62px}
+@keyframes hsAura{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.06)}}
+.hs-win{animation:hsGlow 3.4s ease-in-out infinite}
+@keyframes hsGlow{0%,100%{opacity:.78}45%{opacity:1}50%{opacity:.7}55%{opacity:1}}
+.hs-smk{opacity:0;animation:hsSmoke 3.6s ease-out infinite}
+.hs-smk.s2{animation-delay:1.2s}.hs-smk.s3{animation-delay:2.4s}
+@keyframes hsSmoke{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:.8}100%{opacity:0;transform:translate(9px,-18px) scale(1.7)}}
+.hs-in{opacity:.3;transition:opacity .5s}
+.hs-spill{opacity:0;transition:opacity .5s .15s}
+.hs-door{transform-box:fill-box;transform-origin:0 50%;transition:transform .62s cubic-bezier(.45,0,.2,1);transform:perspective(160px) rotateY(0deg);animation:hsKnock 6s ease-in-out infinite}
+@keyframes hsKnock{0%,86%,100%{transform:perspective(160px) rotateY(0)}90%{transform:perspective(160px) rotateY(-22deg)}94%{transform:perspective(160px) rotateY(0)}97%{transform:perspective(160px) rotateY(-12deg)}}
+#burger.hs-on:hover .hs{transform:translateY(-4px) scale(1.07)}
+#burger.hs-on:hover .hs-door,#burger.hs-on:focus-visible .hs-door{animation:none;transform:perspective(160px) rotateY(-38deg)}
+#burger.hs-on:hover .hs-in,#burger.hs-on:hover .hs-spill{opacity:.8}
+#burger.hs-on.door-open .hs-door,#burger.hs-on[aria-expanded="true"] .hs-door{animation:none;transform:perspective(160px) rotateY(-112deg)}
+#burger.hs-on.door-open .hs-in,#burger.hs-on[aria-expanded="true"] .hs-in{opacity:1}
+#burger.hs-on.door-open .hs-spill,#burger.hs-on[aria-expanded="true"] .hs-spill{opacity:1}
+#burger.hs-on.door-open .hs{transform:scale(1.1)}
+#burger.hs-on:focus-visible{outline:2px solid var(--a2);outline-offset:6px;border-radius:14px}
+@media (min-width:901px){
+  .nav .nav-actions #burger.hs-on{width:96px;min-width:0;height:auto;padding:0;border-radius:0;background:none;box-shadow:none;animation:none;color:inherit}
+  #burger.hs-on:hover,#burger.hs-on[aria-expanded="true"]:hover{transform:none}
+  .mnav{clip-path:circle(0 at calc(100% - 70px) calc(50% + 14px))}
+  .mnav.open{clip-path:circle(150% at calc(100% - 70px) calc(50% + 14px))}
+}
+@media (max-width:900px){
+  #burger.hs-on{display:flex!important;flex-direction:row;align-items:center;justify-content:center;gap:3px;width:auto;height:50px;padding:0 4px 0 2px}
+  #burger.hs-on .hs{width:38px;height:auto;flex:none}
+  #burger.hs-on::after{order:-1;padding:5px 9px;font-size:.64rem}
+}
+@media (max-width:380px){
+  #burger.hs-on::after{display:none}
+  #burger.hs-on .hs{width:46px}
+}
+@media (max-width:340px){.nav .logo-text{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .hs-aura,.hs-win,.hs-smk,.hs-door{animation:none!important}
+  .hs-door,.hs-in,.hs-spill,#burger.hs-on .hs{transition:none!important}
+}
