@@ -69,6 +69,75 @@
     pin(sec, render, .95);
   }
 
+
+  /* ---------- GALLERY: Michael walks past the projects ---------- */
+  function gallery(sec) {
+    var track = document.getElementById('gwTrack'), wall = document.getElementById('gwWall'), mike = document.getElementById('gwMike'),
+        info = document.getElementById('gwInfo'), dots = document.getElementById('gwDots'), hint = sec.querySelector('.scn-hint');
+    var list = (S.projects || []).slice(0, 8);
+    var n = list.length;
+    if (!n) { sec.style.display = 'none'; return; }
+    sec.style.height = (100 + n * 44) + 'vh';
+    track.innerHTML = list.map(function (p, i) {
+      var c = p.colors || ['#7c5cff', '#22d3ee'];
+      return '<button type="button" class="gw-frame" data-i="' + i + '" aria-label="' + esc(p.title) + '" style="background:linear-gradient(150deg,' + c[0] + ',' + c[1] + ')">' +
+        '<svg class="ic"><use href="#i-' + esc(p.icon || 'layout') + '"/></svg><small>' + esc(p.label || '') + '</small><b>' + esc(p.title) + '</b></button>';
+    }).join('');
+    dots.innerHTML = list.map(function () { return '<i></i>'; }).join('');
+    var frames = Array.prototype.slice.call(track.children), dotEls = Array.prototype.slice.call(dots.children);
+    var cur = -1, fw = 300, gap = 360, X0 = 700, vw = 1000;
+    function fit() {
+      vw = window.innerWidth;
+      var f = frames[0].getBoundingClientRect();
+      fw = f.width; gap = fw * 1.28;
+      X0 = vw < 700 ? vw * .5 : vw * .64;
+    }
+    function setInfo(i, done) {
+      if (done) {
+        info.innerHTML = '<div class="gw-i"><h2>Want yours next?</h2><p>Tell me what you are making and I will tell you how I would do it.</p><a class="btn btn-primary" href="index.html#book-call">Start a project<svg class="ic"><use href="#i-arrow-r"/></svg></a></div>';
+        return;
+      }
+      var p = list[i];
+      info.innerHTML = '<div class="gw-i"><span class="gw-lab">' + esc(p.label || '') + '</span><h2>' + esc(p.title) + '</h2><p>' + esc(p.text || '') + '</p>' +
+        '<div class="gw-tags">' + (p.tags || []).slice(0, 4).map(function (t) { return '<em>' + esc(t) + '</em>'; }).join('') + '</div></div>';
+    }
+    track.addEventListener('click', function (e) {
+      var b = e.target.closest('.gw-frame'); if (!b) return;
+      var t = list[+b.getAttribute('data-i')].title;
+      var btn = Array.prototype.slice.call(document.querySelectorAll('.proj')).filter(function (x) { var h = x.querySelector('h3'); return h && h.textContent === t; })[0];
+      if (btn) btn.click();
+    });
+    var walkT;
+    function render(p) {
+      var u = Math.min(1, p / .92) * (n - 1);
+      var done = p > .94;
+      var a = Math.max(0, Math.min(n - 1, Math.round(u)));
+      frames.forEach(function (el, i) {
+        var d = i - u, x = X0 + d * gap;
+        var on = Math.abs(d) < .5 && !done;
+        el.style.transform = 'translate3d(' + (x - fw / 2).toFixed(1) + 'px,0,0) scale(' + (on ? 1.1 : .92).toFixed(2) + ')';
+        el.classList.toggle('on', on);
+      });
+      wall.style.transform = 'translate3d(' + (-u * gap * .3).toFixed(1) + 'px,0,0)';
+      var key = done ? 'done' : String(a);
+      if (key !== cur) { cur = key; info.classList.remove('in'); setInfo(a, done); void info.offsetWidth; info.classList.add('in'); }
+      dotEls.forEach(function (el, i) { el.classList.toggle('on', i === a && !done); el.classList.toggle('past', i < a || done); });
+      mike.classList.add('walk'); clearTimeout(walkT); walkT = setTimeout(function () { mike.classList.remove('walk'); }, 180);
+      if (hint) hint.style.opacity = p < .03 ? 1 : 0;
+    }
+    if (reduce) {
+      sec.style.height = 'auto';
+      info.style.display = 'none'; mike.style.display = 'none'; dots.style.display = 'none';
+      sec.classList.add('static');
+      frames.forEach(function (el) { el.classList.add('on'); });
+      return;
+    }
+    fit(); window.addEventListener('resize', function () { fit(); });
+    pin(sec, render, 0);
+  }
+  var gsec = document.querySelector('[data-scene="gallery"]');
+  if (gsec) gallery(gsec);
+
   var sec = document.querySelector('[data-scene="build"]');
   if (sec) build(sec);
 })();
