@@ -179,6 +179,75 @@
   </div>
 </section>
 
+<!-- ===================== THE DOOR (scroll scene) ===================== -->
+<section class="door" id="door" data-beat="a" aria-label="Scroll to open the studio door">
+  <div class="dr-sticky">
+    <div class="dr-stage a" id="drStageA" aria-hidden="true">
+      <div class="dr-scale">
+        <div class="dr-world" id="drWorld">
+          <div class="dr-room" id="drRoom">
+            <div class="dr-p dr-back"></div>
+            <div class="dr-p dr-left"></div>
+            <div class="dr-p dr-right"></div>
+            <div class="dr-p dr-floor"></div>
+            <div class="dr-p dr-ceil"><i></i><i></i><i></i></div>
+
+            <div class="dr-bb dr-mon" style="--x:-440px;--y:20px;--z:-780px">
+              <div class="dr-win"><span class="dots"><i></i><i></i><i></i></span><div class="dr-hero"></div>
+                <div class="dr-bars"><b style="--w:86%"></b><b style="--w:62%"></b><b style="--w:74%"></b></div>
+                <svg class="dr-cur" viewBox="0 0 24 24" width="26" height="26"><path d="M5 3l14 8-6 2-3 6z" fill="#fff" stroke="#1b1840" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+              <span class="dr-tag">Websites &amp; stores</span>
+            </div>
+
+            <div class="dr-bb dr-rkt" style="--x:450px;--y:-10px;--z:-780px">
+              <div class="dr-books"><i style="--c:#7c5cff"></i><i style="--c:#22d3ee"></i><i style="--c:#ff7aa8"></i></div>
+              <svg class="dr-rocket" viewBox="0 0 80 140" width="86" height="150" aria-hidden="true">
+                <path class="fl" d="M30 96c2 16 2 28 10 40 8-12 8-24 10-40z" fill="#ffc857"/><path class="fl f2" d="M35 96c1 10 1 18 5 26 4-8 4-16 5-26z" fill="#fff4cf"/>
+                <path d="M40 6c16 12 24 30 24 52l-8 18H24L16 58C16 36 24 18 40 6z" fill="#e8ecff" stroke="#8fa3ff" stroke-width="2"/>
+                <circle cx="40" cy="48" r="9" fill="#22d3ee" stroke="#1b1840" stroke-width="2"/>
+                <path d="M24 76L8 98l18-6zM56 76l16 22-18-6z" fill="#7c5cff"/></svg>
+              <span class="dr-tag">Books &amp; press</span>
+            </div>
+
+            <div class="dr-bb dr-mike" style="--x:0px;--y:46px;--z:-800px">
+              <span class="dr-ring"></span>
+              <div data-art="wave"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <div class="dr-stage b" aria-hidden="true">
+      <div class="dr-scale">
+        <div class="dr-world" id="drWorldB">
+          <div class="dr-opening" id="drOpening">
+            <i class="dr-w t"></i><i class="dr-w b"></i><i class="dr-w l"></i><i class="dr-w r"></i>
+            <div class="dr-door" id="drDoor">
+              <div class="dr-face f">
+                <span class="dr-plate">Michael Studio <em>&#9733;</em></span>
+                <span class="dr-panel p1"></span><span class="dr-panel p2"></span>
+                <span class="dr-eye"></span><span class="dr-knob"></span>
+              </div>
+              <div class="dr-face b"><span class="dr-panel p1"></span><span class="dr-panel p2"></span></div>
+            </div>
+            <div class="dr-sign">Michael Studio</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dr-caps">
+      <div class="dr-cap a"><h2>Come on in.</h2><p>This is where the building and the launching happen.</p></div>
+      <div class="dr-cap b"><h2>Built right here.</h2><p>Websites, stores and landing pages made to be seen.</p></div>
+      <div class="dr-cap c"><h2>Then sent out into the world.</h2><p>Book launches, press kits and social media that get people talking.</p></div>
+      <div class="dr-cap d"><h2>Ready when you are.</h2><p>Tell me what you are making and I will tell you how I would do it.</p>
+        <a class="btn btn-primary" href="#book-call">Let&rsquo;s talk<svg class="ic"><use href="#i-arrow-r"/></svg></a></div>
+    </div>
+    <div class="dr-hint" aria-hidden="true"><span>Scroll to open the door</span><i></i></div>
+  </div>
+</section>
+
 
 <!-- ===================== TWO HALVES ===================== -->
 <section class="sec" id="halves" data-bg="BUILD · LAUNCH">
@@ -435,6 +504,7 @@
 <script src="js/buddy.js"></script>
 <script src="js/art.js"></script>
 <script src="js/header.js"></script>
+<script src="js/door.js"></script>
 <script src="js/footer.js"></script>
 <script src="js/inspire.js"></script>
 <script src="js/booking.js"></script>
