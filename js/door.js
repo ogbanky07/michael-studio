@@ -21,6 +21,17 @@
     room.appendChild(c);
   });
 
+  /* floating dust in the light */
+  (function () {
+    var box = document.createElement('div'); box.className = 'dr-dust'; box.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 26; i++) {
+      var s = document.createElement('i');
+      s.style.cssText = 'left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 100).toFixed(1) + '%;--d:' + (6 + Math.random() * 9).toFixed(1) + 's;--w:' + (Math.random() * -9).toFixed(1) + 's;--s:' + (1.5 + Math.random() * 3).toFixed(1) + 'px;--dx:' + ((Math.random() - .5) * 60).toFixed(0) + 'px';
+      box.appendChild(s);
+    }
+    var st = sec.querySelector('.dr-sticky'); if (st) st.appendChild(box);
+  })();
+
   var K = .8, SW = 1000, SH = 700;
   function size() {
     var w = window.innerWidth, h = window.innerHeight;
@@ -47,6 +58,7 @@
     stageB.style.opacity = (1 - ease((p - .3) / .14)).toFixed(2);
     var beat = p < .5 ? 'a' : p < .7 ? 'b' : p < .86 ? 'c' : 'd';
     if (sec.getAttribute('data-beat') !== beat) sec.setAttribute('data-beat', beat);
+    sec.style.setProperty('--ps', p.toFixed(3));
     if (hint) hint.style.opacity = p < .04 ? 1 : 0;
   }
 
