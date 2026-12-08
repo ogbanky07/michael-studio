@@ -443,7 +443,6 @@
       mnav.classList.toggle('open', open);
       mnav.setAttribute('aria-hidden', String(!open));
       burger.setAttribute('aria-expanded', String(open));
-      burger.innerHTML = ic(open ? 'x' : 'menu');
       document.body.style.overflow = open ? 'hidden' : '';
     };
     burger.addEventListener('click', () => setMenu(!mnav.classList.contains('open')));

@@ -112,16 +112,23 @@
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark mode">
       <svg class="ic ic-moon"><use href="#i-moon"/></svg><svg class="ic ic-sun"><use href="#i-sun"/></svg>
     </button>
-    <a href="#book-call" class="btn btn-glass hide-sm" data-magnetic>Book a call<svg class="ic"><use href="#i-briefcase"/></svg></a>
-    <button class="icon-btn show-sm" id="burger" aria-label="Open menu" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+    <a href="#book-call" class="btn btn-glass nav-book hide-sm" data-magnetic><i class="nb-dot"></i>Book a call<svg class="ic"><use href="#i-briefcase"/></svg></a>
+    <button class="icon-btn show-sm" id="burger" aria-label="Open menu" aria-expanded="false"><span class="bg-l"></span><span class="bg-l"></span><span class="bg-l"></span></button>
   </div>
 </header>
 
 <!-- MOBILE MENU -->
 <div class="mnav" id="mnav" aria-hidden="true">
-  <nav>
-    <a href="index.html">Home</a><a href="services.html">Building</a><a href="launch.html">Books &amp; Launch</a>
-    <a href="work.html">Work</a><a href="about.html">About</a><a href="tips.html">Tips</a><a href="contact.html">Contact</a><a href="#book-call">Book a call</a>
+  <div class="mn-fx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+  <nav aria-label="Menu">
+    <a class="mt" style="--i:0" data-nav="home" href="index.html"><span class="mt-ic"></span><b>Home</b><span class="mt-cap"></span></a>
+    <a class="mt" style="--i:1" data-nav="services" href="services.html"><span class="mt-ic"></span><b>Building</b><span class="mt-cap"></span></a>
+    <a class="mt" style="--i:2" data-nav="launch" href="launch.html"><span class="mt-ic"></span><b>Launch</b><span class="mt-cap"></span></a>
+    <a class="mt" style="--i:3" data-nav="work" href="work.html"><span class="mt-ic"></span><b>Work</b><span class="mt-cap"></span></a>
+    <a class="mt" style="--i:4" data-nav="about" href="about.html"><span class="mt-ic"></span><b>About</b><span class="mt-cap"></span></a>
+    <a class="mt" style="--i:5" data-nav="tips" href="tips.html"><span class="mt-ic"></span><b>Tips</b><span class="mt-cap"></span></a>
+    <a class="mt mt-wide" style="--i:6" data-nav="contact" href="contact.html"><span class="mt-ic"></span><b>Contact</b><span class="mt-cap"></span></a>
+    <a class="mt mt-book" style="--i:7" href="#book-call"><i class="nb-dot"></i><b>Book a call</b><svg class="ic"><use href="#i-briefcase"/></svg></a>
   </nav>
 </div>
 
@@ -427,6 +434,7 @@
 <script src="js/main.js"></script>
 <script src="js/buddy.js"></script>
 <script src="js/art.js"></script>
+<script src="js/header.js"></script>
 <script src="js/footer.js"></script>
 <script src="js/inspire.js"></script>
 <script src="js/booking.js"></script>
