@@ -1,0 +1,19 @@
+# Michael Studio
+
+> Michael builds websites and online stores, then launches them with press releases, media kits, book campaigns and social media. One person, start to finish.
+
+## What Michael does
+- Build: WordPress, Wix, Squarespace, Shopify, WooCommerce, custom features, AI and LLM features, SEO and speed work.
+- Launch: book PR and press releases, press kits and media kits, book launch campaigns, author websites, book trailers, social media management, audiobook production, book tours, go-to-market strategy.
+
+## Pages
+- index.html: overview
+- services.html: the build side
+- launch.html: books, press and launch work
+- work.html: selected projects
+- about.html: about Michael
+- contact.html: how to reach him
+
+## Contact
+- WhatsApp: +234 702 572 8028
+- Email: kchorlleyxz@gmail.com
