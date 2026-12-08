@@ -142,6 +142,33 @@
   </div>
 </section>
 <!-- ===================== CONTACT ===================== -->
+<!-- ===================== MESSAGE TO MICHAEL (scroll) ===================== -->
+<section class="scn ct" id="msgScene" data-scene="contact" aria-label="How a message to Michael travels">
+  <div class="scn-sticky">
+    <div class="scn-grid" aria-hidden="true"></div>
+    <div class="scn-stage ct-stage" aria-hidden="true">
+      <div class="ct-room" id="ctRoom">
+        <i class="ct-star a"></i><i class="ct-star b"></i><i class="ct-star c"></i><i class="ct-star d"></i>
+        <div class="ct-moon"></div>
+        <div class="ct-ground"></div>
+        <div class="ct-mike" id="ctMike" data-art="ring"></div>
+        <div class="ct-typing" id="ctTyping"><i></i><i></i><i></i></div>
+        <svg class="ct-box" viewBox="0 0 200 270"><rect x="92" y="130" width="16" height="140" fill="#6b4a2f"/><rect x="70" y="256" width="60" height="14" rx="4" fill="#4d3622"/>
+          <path d="M20 130V86C20 50 50 24 100 24s80 26 80 62v44z" fill="#ff5d8f"/><path d="M20 130V86C20 50 50 24 100 24" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="4" stroke-linecap="round"/>
+          <rect x="52" y="82" width="96" height="10" rx="5" fill="#1b1840"/><rect x="20" y="120" width="160" height="14" rx="6" fill="#d63f74"/>
+          <g class="ct-flag" id="ctFlag"><rect x="176" y="40" width="7" height="70" rx="3" fill="#c9d1ff"/><rect x="183" y="40" width="30" height="20" rx="3" fill="#ffc857"/></g></svg>
+        <div class="ct-env" id="ctEnv"><span></span></div>
+        <div class="ct-env r" id="ctEnvR"><span></span></div>
+        <div class="ct-trail" id="ctTrail"></div>
+        <div class="ct-ok" id="ctOk"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#34d399"/><path d="M11 21l7 7 12-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+    <div class="ab-cap ct-cap" id="ctCap" aria-live="polite"></div>
+    <div class="scn-hint" aria-hidden="true"><span>Keep scrolling to send a message</span><i></i></div>
+  </div>
+  <div class="ab-list" id="ctList"></div>
+</section>
+
 <section class="sec" id="contact">
   <div class="wrap">
     <div class="sec-head center reveal"><span class="eyebrow">Let's talk</span>
@@ -338,6 +365,7 @@
 <script src="js/buddy.js"></script>
 <script src="js/art.js"></script>
 <script src="js/header.js"></script>
+<script src="js/scenes.js"></script>
 <script src="js/footer.js"></script>
 <script src="js/inspire.js"></script>
 <script src="js/booking.js"></script>

@@ -110,6 +110,12 @@
         '<path class="steam" d="M6 -4q-4 -6 0 -12M13 -4q-4 -6 0 -12" stroke="rgba(255,255,255,.6)" stroke-width="2" fill="none" stroke-linecap="round"/></g>' +
         '</svg>';
     },
+    ring: function (id) {
+      return '<svg viewBox="0 0 260 320" role="img" aria-label="Illustration: Michael holding a phone">' +
+        '<ellipse cx="110" cy="308" rx="56" ry="7" fill="rgba(0,0,0,.3)"/><g transform="translate(10 0)">' + mike('phone') +
+        '<g transform="rotate(-18 134 64)"><rect x="126" y="38" width="16" height="30" rx="4" fill="#e8ecff" stroke="#8fa3ff" stroke-width="2"/><rect x="129" y="42" width="10" height="18" rx="2" fill="#22d3ee"/></g></g>' +
+        '</svg>';
+    },
     launch: function (id) {
       return '<svg viewBox="0 0 400 300" role="img" aria-label="Illustration: Michael with a megaphone, launching a book and a brand">' +
         '<defs><radialGradient id="l' + id + '" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#22d3ee" stop-opacity=".4"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>' +

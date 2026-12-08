@@ -187,6 +187,78 @@
   var asec = document.querySelector('[data-scene="about"]');
   if (asec) about(asec);
 
+
+  /* ---------- CONTACT: a message flies to Michael and a reply comes back ---------- */
+  function contact(sec) {
+    var env = document.getElementById('ctEnv'), envR = document.getElementById('ctEnvR'), trail = document.getElementById('ctTrail'),
+        flag = document.getElementById('ctFlag'), ok = document.getElementById('ctOk'), typing = document.getElementById('ctTyping'),
+        cap = document.getElementById('ctCap'), list = document.getElementById('ctList'), hint = sec.querySelector('.scn-hint');
+    var wa = S.whatsapp ? 'https://wa.me/' + S.whatsapp : '#contact';
+    var T = [
+      ['Tell me what you need.', 'A few lines is enough. What you are making, and when you need it.'],
+      ['It lands straight with me.', 'Your message goes to me. No call centre, no ticket number.'],
+      ['You get a clear reply.', 'Next steps, and an honest idea of time and cost.']
+    ];
+    /* the two flight paths: start x,y  control x,y  end x,y (room units, 1000 x 560) */
+    var A = [262, 196, 520, 20, 790, 300], B = [790, 300, 520, 10, 262, 196];
+    function paths(m) { A = m ? [178, 200, 290, 40, 400, 335] : [262, 196, 520, 20, 790, 300]; B = [A[4], A[5], A[2], A[3] - 10, A[0], A[1]]; }
+    function bez(P, t) { var u = 1 - t; return [u * u * P[0] + 2 * u * t * P[2] + t * t * P[4], u * u * P[1] + 2 * u * t * P[3] + t * t * P[5]]; }
+    var dots = [];
+    for (var i = 0; i < 6; i++) { var d = document.createElement('i'); trail.appendChild(d); dots.push(d); }
+    var cur = -1;
+    function show(i) {
+      if (i === cur) return; cur = i; cap.classList.remove('in');
+      if (i === 3) cap.innerHTML = '<div class="ab-c"><h2>Send me the first line.</h2><p>I will take it from there.</p><div class="ct-btns"><a class="btn btn-primary" href="' + wa + '" target="_blank" rel="noopener">WhatsApp me<svg class="ic"><use href="#i-chat"/></svg></a><a class="btn btn-ghost" href="#book-call">Book a call</a></div></div>';
+      else cap.innerHTML = '<div class="ab-c"><h2>' + esc(T[i][0]) + '</h2><p>' + esc(T[i][1]) + '</p></div>';
+      void cap.offsetWidth; cap.classList.add('in');
+    }
+    function place(el, P, t, sc, rot) {
+      var xy = bez(P, t);
+      el.style.transform = 'translate3d(' + (xy[0] - 36).toFixed(1) + 'px,' + (xy[1] - 24).toFixed(1) + 'px,0) rotate(' + rot.toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')';
+    }
+    function render(p) {
+      var t1 = seg(p, .16, .5), t2 = seg(p, .64, .88);
+      /* message out */
+      var inFlight = p > .14 && p < .52;
+      var land = seg(p, .46, .54);
+      env.style.opacity = p < .14 ? 0 : (1 - land);
+      place(env, A, t1, (.4 + .6 * seg(p, .14, .2)) * (1 - .6 * land), -12 + 24 * t1);
+      dots.forEach(function (d, i) {
+        var tt = Math.max(0, t1 - (i + 1) * .035), xy = bez(A, tt);
+        d.style.transform = 'translate3d(' + xy[0].toFixed(1) + 'px,' + xy[1].toFixed(1) + 'px,0) scale(' + (1 - i * .13).toFixed(2) + ')';
+        d.style.opacity = inFlight ? (.7 - i * .1).toFixed(2) : 0;
+      });
+      typing.style.opacity = p < .14 ? 1 : 0;
+      /* flag goes up when it lands */
+      flag.style.transform = 'rotate(' + (-70 + 70 * seg(p, .5, .58) - 70 * seg(p, .6, .66) * 0).toFixed(1) + 'deg)';
+      /* reply back */
+      var back = p > .62 && p < .9;
+      envR.style.opacity = back ? Math.min(1, seg(p, .62, .68)) * (1 - seg(p, .86, .9)) : 0;
+      place(envR, B, t2, .9, 10 - 22 * t2);
+      ok.style.opacity = seg(p, .88, .93); ok.style.transform = 'translate3d(0,' + (-14 * seg(p, .88, .96)).toFixed(1) + 'px,0) scale(' + (.6 + .4 * seg(p, .88, .93)).toFixed(2) + ')';
+      show(p > .92 ? 3 : p > .62 ? 2 : p > .14 ? 1 : 0);
+      if (hint) hint.style.opacity = p < .04 ? 1 : 0;
+    }
+    function fit() {
+      var w = window.innerWidth, h = window.innerHeight;
+      var m = w < 700; paths(m);
+      var k = m ? Math.min(w / 580, h * .55 / 600) : Math.min(w / 1040, h * .58 / 560);
+      sec.style.setProperty('--k', Math.max(.3, k).toFixed(3));
+    }
+    if (reduce) {
+      env.style.display = 'none'; envR.style.display = 'none'; trail.style.display = 'none'; typing.style.display = 'none';
+      flag.style.transform = 'rotate(0deg)'; ok.style.opacity = 1; cap.style.display = 'none';
+      list.innerHTML = T.map(function (t) { return '<div><h3>' + esc(t[0]) + '</h3><p>' + esc(t[1]) + '</p></div>'; }).join('');
+      sec.classList.add('static'); fit(); window.addEventListener('resize', fit);
+      return;
+    }
+    sec.style.height = '380vh';
+    fit(); window.addEventListener('resize', fit);
+    pin(sec, render, 0);
+  }
+  var csec = document.querySelector('[data-scene="contact"]');
+  if (csec) contact(csec);
+
   var gsec = document.querySelector('[data-scene="gallery"]');
   if (gsec) gallery(gsec);
 
