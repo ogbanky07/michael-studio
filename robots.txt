@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# After you have your domain, add this line (replace the address):
-# Sitemap: https://YOUR-DOMAIN.com/sitemap.xml
+Sitemap: https://michael-studio-five.vercel.app/sitemap.xml
