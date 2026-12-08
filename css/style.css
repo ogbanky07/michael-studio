@@ -2274,6 +2274,20 @@ body{font-size:15px;line-height:1.6}
 .dr-rkt .dr-tag{margin-top:16px}
 
 /* the video wall: you, big and smiling */
+.dr-vw{width:350px}
+.vw-frame{position:relative;width:100%;aspect-ratio:16/10;border-radius:12px;background:#07070f;border:7px solid #16161f;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 0 90px 6px rgba(90,130,255,.5),0 40px 70px -20px rgba(0,0,0,.95)}
+.vw-scr{position:absolute;inset:0;overflow:hidden;border-radius:5px;background:radial-gradient(75% 95% at 50% 38%,#4568d6,#1d2e78 58%,#0a1034)}
+.vw-scr::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 40%,transparent 55%,rgba(0,0,10,.55));pointer-events:none}
+.vw-img{position:absolute;left:50%;bottom:-3%;height:112%;width:auto;max-width:none;transform:translateX(-50%) scale(calc(1 + var(--ps,0) * .07));transform-origin:50% 100%;animation:vwBreathe 5.5s ease-in-out infinite;filter:contrast(1.04) saturate(1.03)}
+@keyframes vwBreathe{0%,100%{translate:0 0}50%{translate:0 -1.4%}}
+.vw-glare{position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.16) 50%,transparent 60%);animation:vwGlare 7s ease-in-out infinite}
+@keyframes vwGlare{0%,55%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.vw-badge{position:absolute;z-index:2;left:12px;bottom:10px;display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:rgba(5,6,20,.6);backdrop-filter:blur(6px);font:600 .68rem/1 var(--f-body);color:#fff}
+.vw-badge i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:vwPing 1.8s ease-out infinite}
+@keyframes vwPing{70%,100%{box-shadow:0 0 0 8px rgba(52,211,153,0)}}
+.vw-neck{position:absolute;left:50%;top:100%;width:16px;height:72px;margin-left:-8px;background:linear-gradient(90deg,#3a3d4a,#d2d5e1 45%,#3a3d4a)}
+.vw-base{position:absolute;left:50%;top:calc(100% + 68px);width:150px;height:8px;margin-left:-75px;border-radius:4px;background:linear-gradient(180deg,#d6d9e4,#5a5d6a);box-shadow:0 10px 18px rgba(0,0,0,.7)}
+.dr-vw .dr-ring{bottom:auto;top:calc(100% + 54px);width:480px;height:80px;background:radial-gradient(closest-side,rgba(90,130,255,.5),transparent)}
 
 /* the door: real wood, a brass plate, a bevelled panel */
 .dr-opening{box-shadow:0 0 0 10px #d6cfc2,0 0 0 12px rgba(0,0,0,.55),0 40px 80px -10px rgba(0,0,0,.8);background:radial-gradient(ellipse at 50% 70%,rgba(255,236,190,var(--lit,0)),transparent 75%)}
@@ -2287,15 +2301,4 @@ body{font-size:15px;line-height:1.6}
 .dr-plate em{color:#7a4f00}
 .dr-knob{right:16px;top:52%;width:26px;height:26px;background:radial-gradient(circle at 32% 28%,#fff6cf,#f0c458 45%,#a8761a);box-shadow:0 0 0 5px rgba(0,0,0,.18),0 0 0 6px rgba(255,215,120,.35),0 6px 12px rgba(0,0,0,.6)}
 
-@media (prefers-reduced-motion:reduce){.dr-dust i,.m3-img,.m3-badge i{animation:none!important}}
-
-/* =====================================================================
-   v19 3D MICHAEL standing in the room (real lighting, rendered in 3D)
-   ===================================================================== */
-.dr-m3{width:196px}
-.dr-m3 .m3-img{position:relative;z-index:1;display:block;width:100%;height:auto;transform-origin:50% 100%;transform:scale(calc(1 + var(--ps,0) * .06));animation:m3Breathe 4.6s ease-in-out infinite}
-@keyframes m3Breathe{0%,100%{translate:0 0}50%{translate:0 -6px}}
-.dr-m3 .dr-ring{bottom:-22px;width:300px;height:56px;background:radial-gradient(closest-side,rgba(0,0,0,.72) 0,rgba(0,0,0,.3) 45%,rgba(110,140,255,.34) 72%,transparent)}
-.m3-badge{position:absolute;z-index:2;left:calc(100% + 6px);top:30%;display:flex;align-items:center;gap:7px;white-space:nowrap;padding:7px 12px;border-radius:999px;background:rgba(8,10,34,.72);border:1px solid rgba(160,180,255,.3);backdrop-filter:blur(8px);font:600 .7rem/1 var(--f-body);color:#fff;box-shadow:0 10px 24px -8px rgba(0,0,0,.7)}
-.m3-badge i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:vwPing 1.8s ease-out infinite}
-@keyframes vwPing{70%,100%{box-shadow:0 0 0 8px rgba(52,211,153,0)}}
+@media (prefers-reduced-motion:reduce){.dr-dust i,.vw-img,.vw-glare,.vw-badge i{animation:none!important}}
