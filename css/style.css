@@ -2019,3 +2019,10 @@ body{font-size:15px;line-height:1.6}
 .bw-mike{left:clamp(8px,3vw,60px);top:24%;width:clamp(150px,17vw,240px)}
 .bw-mike svg{width:100%;height:auto;display:block}
 @media (max-width:700px){.bw-mike{display:none}}
+
+/* v16b: Michael on the launch pad */
+.lift-mike{position:absolute;z-index:2;pointer-events:none;will-change:transform}
+.lift-mike svg{display:block;width:100%;height:auto;overflow:visible}
+.lift-mike.g{left:calc(50% - clamp(150px,17vw,230px));bottom:9%;width:clamp(74px,9vw,128px)}
+.lift-mike.f{left:calc(50% + clamp(54px,6vw,90px));bottom:20%;width:clamp(80px,9vw,130px);opacity:0}
+.lift.flat .lift-mike.f{display:none}

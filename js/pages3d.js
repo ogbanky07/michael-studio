@@ -112,6 +112,10 @@
     var stage = $('#liftStage'), rocket = $('#liftRocket'), sky = $('#liftSky'), stars = $('#liftStars'), ground = $('#liftGround'),
       count = $('#liftCount'), title = $('.lift-title', sec), ph = $('#liftPhases'), bar = $('#liftBar'), smoke = $('#liftSmoke');
     rocket.innerHTML = ROCKET;
+    /* Michael: waves on the pad, then flies up beside the rocket on a jetpack */
+    var mg = document.createElement('div'); mg.className = 'lift-mike g'; mg.setAttribute('data-art', 'ftmike'); mg.setAttribute('aria-hidden', 'true');
+    var mf = document.createElement('div'); mf.className = 'lift-mike f'; mf.setAttribute('data-art', 'fly'); mf.setAttribute('aria-hidden', 'true');
+    stage.insertBefore(mg, ground); stage.insertBefore(mf, ground);
     ph.innerHTML = PHASES.map(function (p, i) { return '<div class="lf-ph lf-' + (i % 2 ? 'r' : 'l') + '"><span>0' + (i + 1) + '</span><b>' + esc(p[0]) + '</b><p>' + esc(p[1]) + '</p></div>'; }).join('');
     var s = ''; for (var i = 0; i < 46; i++) s += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 100).toFixed(1) + '%;--s:' + (1 + Math.random() * 2).toFixed(1) + 'px"></i>';
     stars.innerHTML = s;
@@ -132,6 +136,12 @@
       var ease = fly * fly * (3 - 2 * fly);
       rocket.style.transform = 'translate3d(' + shake + 'px,' + (-ease * (vh * 0.78)) + 'px,0) scale(' + (1 - ease * 0.22) + ')';
       rocket.classList.toggle('burn', p > 0.05);
+      var hop = p > 0.15 && p < 0.22 ? Math.sin((p - 0.15) / 0.07 * Math.PI) * 26 : 0;
+      mg.style.opacity = clamp(1 - (p - 0.2) / 0.03, 0, 1);
+      mg.style.transform = 'translate3d(0,' + (-hop) + 'px,0)';
+      var fm = clamp((p - 0.2) / 0.04, 0, 1);
+      mf.style.opacity = fm;
+      mf.style.transform = 'translate3d(' + (Math.sin(fly * 14) * 10) + 'px,' + (-ease * (vh * 0.6)) + 'px,0) rotate(' + (Math.sin(fly * 9) * 4) + 'deg) scale(' + (1 - ease * 0.12) + ')';
       sky.style.opacity = clamp(fly * 1.5, 0, 1);
       stars.style.opacity = clamp((fly - 0.15) * 1.6, 0, 1);
       stars.style.transform = 'translate3d(0,' + (fly * 90) + 'px,0)';
