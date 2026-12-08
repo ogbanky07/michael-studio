@@ -253,23 +253,29 @@
 </main>
 
 <!-- ===================== FOOTER ===================== -->
-<footer class="footer">
-  <div class="foot-big" aria-hidden="true">
-    <div class="marquee-track" id="footMarq"></div>
-  </div>
-  <div class="wrap foot-grid">
-    <div>
+<section class="bigline" aria-hidden="true"><div class="marquee-track" id="footMarq"></div></section>
+<footer class="footer ft" id="footer">
+  <div class="ft-fx" id="ftFx" aria-hidden="true"><i class="ft-aur a1"></i><i class="ft-aur a2"></i></div>
+  <div class="wrap ft-grid">
+    <div class="ft-brand">
       <a href="index.html" class="logo"><span class="logo-mark"><svg class="logo-svg" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><path d="M15 49V25L32 42 49 25V49" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="32.0,2.5 34.6,9.4 42.0,9.8 36.2,14.4 38.2,21.5 32.0,17.4 25.8,21.5 27.8,14.4 22.0,9.8 29.4,9.4" fill="#FFC857"/></svg></span><span class="logo-text">MICHAEL<b>STUDIO</b><span class="logo-star">&#9733;</span></span></a>
       <p class="foot-text">I build websites and online stores, then I launch them with press, media kits and social media.</p>
+      <span class="ft-avail"><i></i>Available for new projects</span>
     </div>
-    <div>
+    <div class="ft-col">
       <h4>Explore</h4>
-      <ul class="foot-links">
-        <li><a href="about.html">About</a></li><li><a href="tips.html">Tips</a></li><li><a href="services.html">Building</a></li><li><a href="launch.html">Books &amp; Launch</a></li>
-        <li><a href="work.html">My Work</a></li><li><a href="contact.html">Contact</a></li><li><a href="index.html#book-call">Book a call</a></li><li><a href="privacy.html">Privacy</a></li>
+      <ul class="ft-links">
+        <li><a href="index.html"><span class="ft-ico"><svg class="ic"><use href="#i-home"/></svg></span><span>Home</span></a></li>
+        <li><a href="services.html"><span class="ft-ico"><svg class="ic"><use href="#i-sliders"/></svg></span><span>Building</span></a></li>
+        <li><a href="launch.html"><span class="ft-ico"><svg class="ic"><use href="#i-pen"/></svg></span><span>Books &amp; Launch</span></a></li>
+        <li><a href="work.html"><span class="ft-ico"><svg class="ic"><use href="#i-grid"/></svg></span><span>My Work</span></a></li>
+        <li><a href="about.html"><span class="ft-ico"><svg class="ic"><use href="#i-user"/></svg></span><span>About</span></a></li>
+        <li><a href="tips.html"><span class="ft-ico"><svg class="ic"><use href="#i-star"/></svg></span><span>Tips</span></a></li>
+        <li><a href="contact.html"><span class="ft-ico"><svg class="ic"><use href="#i-mail"/></svg></span><span>Contact</span></a></li>
+        <li><a href="privacy.html"><span class="ft-ico"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg></span><span>Privacy</span></a></li>
       </ul>
     </div>
-    <div>
+    <div class="ft-col">
       <h4>Find me on</h4>
       <div class="socials">
         <a href="#" data-wa><svg class="ic"><use href="#i-chat"/></svg>WhatsApp</a>
@@ -277,8 +283,21 @@
       </div>
       <div class="socials" id="footProfiles"></div>
     </div>
+    <div class="ft-crew" id="ftCrew">
+      <i class="ft-ring r2" aria-hidden="true"></i><i class="ft-ring r1" aria-hidden="true"></i>
+      <div class="ft-orbit" aria-hidden="true">
+        <span class="ft-chip" style="--a:0deg"><span>Websites</span></span>
+        <span class="ft-chip" style="--a:120deg"><span>Launches</span></span>
+        <span class="ft-chip" style="--a:240deg"><span>AI</span></span>
+      </div>
+      <div class="ft-orbit fast" aria-hidden="true">
+        <span class="ft-rkt"><svg viewBox="0 0 22 34"><g class="tr"><path d="M7 25Q11 38 15 25Z" fill="#ffc857"/></g><path d="M4 21L0 29 6 26ZM18 21L22 29 16 26Z" fill="#7c5cff"/><path d="M11 0C17 6 17 18 15.5 26H6.5C5 18 5 6 11 0Z" fill="#eef1ff"/><path d="M11 0C14 3 15.2 6.5 15.5 10H6.5C6.8 6.5 8 3 11 0Z" fill="#7c5cff"/><circle cx="11" cy="15" r="3" fill="#22d3ee"/></svg></span>
+      </div>
+      <div class="ft-mikebox"><div class="ft-mike" data-art="ftmike"></div></div>
+      <a href="#" data-wa class="ft-say" id="ftSay">Let&rsquo;s talk!</a>
+    </div>
   </div>
-  <div class="wrap foot-bottom">
+  <div class="wrap ft-bottom">
     <span>&copy; <span id="year">2026</span> Michael Studio&#9733;. All rights reserved.</span>
     <div class="theme-switch" id="themeSwitch" role="group" aria-label="Theme">
       <button data-set="light"><svg class="ic"><use href="#i-sun"/></svg>Light</button>
@@ -310,6 +329,7 @@
 <script src="js/main.js"></script>
 <script src="js/buddy.js"></script>
 <script src="js/art.js"></script>
+<script src="js/footer.js"></script>
 <script src="js/inspire.js"></script>
 <script src="js/pages3d.js"></script>
 <script src="js/scroll.js"></script>

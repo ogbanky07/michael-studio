@@ -154,6 +154,11 @@
         star('f4', 30, 60, 0, 1) + star('f5', 232, 150, 1, .8) +
         '</svg>';
     },
+    ftmike: function (id) {
+      return '<svg viewBox="0 0 200 320" role="img" aria-label="Illustration: Michael waving from the footer">' +
+        '<ellipse cx="100" cy="308" rx="54" ry="7" fill="rgba(0,0,0,.4)"/>' + mike('wave') +
+        star('f4', 24, 56, 0, .9) + star('f5', 176, 150, 1.1, .7) + '</svg>';
+    },
     sign: function (id) {
       return '<svg viewBox="0 0 200 320" role="img" aria-label="Illustration: Michael holding a sign that says your review could be here"><ellipse cx="100" cy="308" rx="52" ry="7" fill="rgba(0,0,0,.3)"/>' + mike('sign') + '</svg>';
     }
