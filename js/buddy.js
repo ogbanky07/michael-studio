@@ -174,7 +174,7 @@
   var onHome = /(^|\/)(index\.html)?$/.test(location.pathname);
   var CALL = onHome ? '#book-call' : (/contact\.html$/.test(location.pathname) ? '#book-call' : 'contact.html#book-call');
   var bk = S.booking || {};
-  var hours = bk.from != null ? 'Monday to Friday, ' + bk.from + ':00 to ' + bk.to + ':00 Lagos time' : 'on weekdays';
+  var hours = (bk.from === 0 && bk.to === 24) ? 'any day, any time' : (bk.from != null ? 'Monday to Friday, ' + bk.from + ':00 to ' + bk.to + ':00 Lagos time' : 'on weekdays');
   var starter = pk('Starter Site'), biz = pk('Business Site');
   var times = (starter && biz) ? 'A simple starter site is usually ' + esc(starter.time.toLowerCase()) + '. A full business site is usually ' + esc(biz.time.toLowerCase()) + '. A launch campaign depends on your date.' : 'It depends on the size of the job. Most websites take a few weeks.';
 

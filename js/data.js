@@ -16,7 +16,7 @@ window.SITE = {
      days: which days you take calls (0 = Sunday ... 6 = Saturday)
      from / to: your hours in Lagos time (24 hour clock), slot: minutes per call
      noticeHours: how far ahead someone must book. weeks: how far ahead the calendar shows. */
-  booking: { offset: 1, tzName: "Lagos time", days: [1, 2, 3, 4, 5], from: 9, to: 17, slot: 30, noticeHours: 12, weeks: 6 },
+  booking: { offset: 1, tzName: "Lagos time", days: [0, 1, 2, 3, 4, 5, 6], from: 0, to: 24, slot: 30, noticeHours: 2, weeks: 6 },
 
   /* ---------- HERO ROLES (typing effect) ---------- */
   roles: [

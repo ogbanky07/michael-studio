@@ -64,7 +64,7 @@
         '<div class="bk-side"><div data-art="call"></div>' +
           '<h3>Pick a time that suits you</h3>' +
           '<p>A ' + B.slot + ' minute call, free. You choose the day and time, I confirm it on WhatsApp.</p>' +
-          '<ul class="bk-facts"><li><b>Takes</b> ' + B.slot + ' minutes</li><li><b>Days</b> ' + B.days.map(function (d) { return DAYS[d]; }).join(', ') + '</li><li><b>My hours</b> ' + (B.from > 12 ? B.from - 12 : B.from) + (B.from >= 12 ? ' PM' : ' AM') + ' to ' + (B.to > 12 ? B.to - 12 : B.to) + (B.to >= 12 ? ' PM' : ' AM') + ' ' + esc(B.tzName) + '</li></ul>' +
+          '<ul class="bk-facts"><li><b>Takes</b> ' + B.slot + ' minutes</li><li><b>Days</b> ' + (B.days.length === 7 ? 'Every day' : B.days.map(function (d) { return DAYS[d]; }).join(', ')) + '</li><li><b>My hours</b> ' + (B.from === 0 && B.to === 24 ? 'Always available' : (B.from > 12 ? B.from - 12 : B.from) + (B.from >= 12 ? ' PM' : ' AM') + ' to ' + (B.to > 12 ? B.to - 12 : B.to) + (B.to >= 12 ? ' PM' : ' AM') + ' ' + esc(B.tzName)) + '</li></ul>' +
         '</div>' +
         '<div class="bk-main">' +
           '<div class="bk-cal" aria-label="Calendar">' +
