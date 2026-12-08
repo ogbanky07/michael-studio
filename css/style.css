@@ -2226,3 +2226,10 @@ body{font-size:15px;line-height:1.6}
   .hs-aura,.hs-win,.hs-smk,.hs-door{animation:none!important}
   .hs-door,.hs-in,.hs-spill,#burger.hs-on .hs{transition:none!important}
 }
+
+/* featured card: real numbers instead of one lone review */
+.rvf-stats{list-style:none;margin:4px 0 2px;padding:0;display:grid;grid-template-columns:repeat(4,auto);gap:10px 26px;justify-content:start}
+.rvf-stats li{display:grid;gap:2px}
+.rvf-stats b{font:800 clamp(1.4rem,2.6vw,1.9rem)/1 var(--f-head);letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rvf-stats span{font-size:.78rem;color:var(--muted);max-width:11ch;line-height:1.25}
+@media (max-width:700px){.rvf-stats{grid-template-columns:repeat(2,1fr);gap:14px 18px;width:100%}.rvf-body{justify-items:center;text-align:center}.rvf-stats li{justify-items:center}.rvf-stats span{max-width:none}.rvf-btns{justify-content:center}}

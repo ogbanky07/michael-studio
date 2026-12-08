@@ -602,12 +602,20 @@
     const html = slots.map(card).join('');
     const rowB = slots.slice().reverse().map((r, i) => card(r, i + 3)).join('');
 
+    const avg = list.length ? list.reduce((s, r) => s + (r.stars || 5), 0) / list.length : 0;
+    const st = (S.stats || []);
+    const sv = (i) => st[i] ? `${st[i].value}${st[i].suffix || ''}` : '';
     const big = list.length
-      ? `<div class="rvf-av">${avatar(list[0])}</div>
-         <div class="rvf-stars">${starRow(Math.max(1, Math.min(5, list[0].stars || 5)))}</div>
-         <p class="rvf-q">${esc(list[0].text)}</p>
-         <p class="rvf-by"><b>${esc(list[0].name || '')}</b> ${esc(list[0].service || list[0].meta || '')}</p>
-         <a class="btn btn-primary" data-wa>Talk to me${ic('arrow-ur')}</a>`
+      ? `<div class="rvf-stars">${starRow(5)}</div>
+         <h3 class="rvf-q">Real clients. Real words.</h3>
+         <p class="rvf-by">Every card above came from a real buyer on Fiverr, with the name they use there. Read them, then ask me anything.</p>
+         <ul class="rvf-stats">
+           <li><b>${avg.toFixed(1)}</b><span>Average rating</span></li>
+           <li><b>${list.length}</b><span>Reviews on this wall</span></li>
+           ${st[0] ? `<li><b>${sv(0)}</b><span>${esc(st[0].label)}</span></li>` : ''}
+           ${st[1] ? `<li><b>${sv(1)}</b><span>${esc(st[1].label)}</span></li>` : ''}
+         </ul>
+         <div class="rvf-btns"><a class="btn btn-primary" data-wa>Talk to me${ic('arrow-ur')}</a><a class="btn btn-glass" href="#book-call">Book a call</a></div>`
       : `<div class="rvf-av"><span class="rvc-av empty big">${camera}</span></div>
          <div class="rvf-stars">${starRow(5)}</div>
          <h3 class="rvf-q">Your words could be right here.</h3>
