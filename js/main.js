@@ -622,11 +622,37 @@
          <p class="rvf-by">These spots are empty on purpose. I would rather show you real words from real clients than write fake ones. Ask me and I will put you in touch with people I have worked for.</p>
          <div class="rvf-btns"><a class="btn btn-primary" data-wa>Ask for references${ic('arrow-ur')}</a><a class="btn btn-glass" href="#book-call">Book a call</a></div>`;
 
-    box.innerHTML = `<div class="rvw" aria-label="Client reviews">
+    const kcard = (r, i) => {
+      const txt = r.short || r.text, L = txt.length;
+      const cls = L <= 110 ? 's' : L <= 210 ? 'm' : L <= 300 ? 'l' : 'x';
+      const stars = Math.max(1, Math.min(5, r.stars || 5));
+      return `<article class="rvk len-${cls}" style="--h:${(i * 47) % 360}" aria-label="Review ${i + 1} of ${list.length}">
+          <i class="rvk-q" aria-hidden="true">&ldquo;</i>
+          <div class="rvk-stars" role="img" aria-label="${stars} out of 5 stars">${starRow(stars)}</div>
+          <p>${esc(txt)}</p>
+          <footer>${avatar(r)}<span class="rvk-who"><b>${esc(r.name || '')}</b><small>${esc(r.service || '')}</small></span></footer>
+        </article>`;
+    };
+    const reel = `<div class="rvs" id="rvScene" style="--n:${list.length}">
+        <div class="rvs-stick">
+          <div class="rvs-glow" aria-hidden="true"></div>
+          <div class="rvs-side">
+            <div class="rvs-count"><b class="rvs-num">01</b><span>/ ${String(list.length).padStart(2, '0')}</span></div>
+            <div class="rvs-bar" aria-hidden="true"><i></i></div>
+            <p class="rvs-lab"><b>${avg.toFixed(1)}</b> average<br>from Fiverr buyers</p>
+          </div>
+          <div class="rvs-deck">${list.map(kcard).join('')}</div>
+          <div class="rvs-rail" aria-label="Jump to a review">${list.map((r, i) => `<button class="rvs-dot${i ? '' : ' on'}" type="button" aria-label="Review ${i + 1}"></button>`).join('')}</div>
+          <p class="rvs-hint" aria-hidden="true"><i></i>Keep scrolling</p>
+          <a class="rvs-skip" href="#rvAfter">Skip reviews</a>
+        </div>
+      </div>`;
+    const wall = `<div class="rvw" aria-label="Client reviews">
         <div class="rvw-row a">${html}${html}</div>
         <div class="rvw-row b">${rowB}${rowB}</div>
-      </div>
-      <div class="wrap">
+      </div>`;
+    box.innerHTML = `${list.length ? reel : wall}
+      <div class="wrap" id="rvAfter">
         <div class="rvf reveal${list.length ? '' : ' is-empty'}">
           <i class="rvf-fl f1">${ic('star')}</i><i class="rvf-fl f2">${ic('star')}</i><i class="rvf-fl f3">${ic('star')}</i><i class="rvf-fl f4">${ic('star')}</i><i class="rvf-fl f5">${ic('star')}</i>
           <span class="rvf-badge">Real reviews only</span>
@@ -634,6 +660,7 @@
           <div class="rvf-body">${big}</div>
         </div>
       </div>`;
+    if (window.initReviewScene) window.initReviewScene(box);
     wireLinks();
     if (window.ART && ART.init) ART.init();
     const sec = $('#reviews');
