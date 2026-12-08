@@ -597,7 +597,7 @@
       : `<article class="rvc" style="--i:${i}">
            <header>${avatar(r)}<span class="rvc-who"><b>${esc(r.name || '')}</b><small>${esc(r.service || r.meta || r.role || '')}</small></span></header>
            <div class="rvc-stars">${starRow(Math.max(1, Math.min(5, r.stars || 5)))}</div>
-           <p>${esc(r.text)}</p>
+           <p>${esc(r.short || r.text)}</p>
          </article>`;
     const html = slots.map(card).join('');
     const rowB = slots.slice().reverse().map((r, i) => card(r, i + 3)).join('');
@@ -622,7 +622,7 @@
         <div class="rvf reveal${list.length ? '' : ' is-empty'}">
           <i class="rvf-fl f1">${ic('star')}</i><i class="rvf-fl f2">${ic('star')}</i><i class="rvf-fl f3">${ic('star')}</i><i class="rvf-fl f4">${ic('star')}</i><i class="rvf-fl f5">${ic('star')}</i>
           <span class="rvf-badge">Real reviews only</span>
-          <div class="rvf-art" data-art="sign" aria-hidden="true"></div>
+          <div class="rvf-art" data-art="${list.length ? 'wave' : 'sign'}" aria-hidden="true"></div>
           <div class="rvf-body">${big}</div>
         </div>
       </div>`;
