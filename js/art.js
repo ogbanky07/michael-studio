@@ -116,6 +116,9 @@
         '<g transform="rotate(-18 134 64)"><rect x="126" y="38" width="16" height="30" rx="4" fill="#e8ecff" stroke="#8fa3ff" stroke-width="2"/><rect x="129" y="42" width="10" height="18" rx="2" fill="#22d3ee"/></g></g>' +
         '</svg>';
     },
+    think: function (id) {
+      return '<svg viewBox="0 0 200 320" role="img" aria-label="Illustration: Michael standing and thinking"><ellipse cx="100" cy="308" rx="52" ry="7" fill="rgba(0,0,0,.3)"/>' + mike('stand') + '</svg>';
+    },
     launch: function (id) {
       return '<svg viewBox="0 0 400 300" role="img" aria-label="Illustration: Michael with a megaphone, launching a book and a brand">' +
         '<defs><radialGradient id="l' + id + '" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#22d3ee" stop-opacity=".4"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>' +

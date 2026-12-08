@@ -259,6 +259,73 @@
   var csec = document.querySelector('[data-scene="contact"]');
   if (csec) contact(csec);
 
+
+  /* ---------- TIPS: ideas pop out of a lightbulb ---------- */
+  function tips(sec) {
+    var cards = document.getElementById('tpCards'), cap = document.getElementById('tpCap'), list = document.getElementById('tpList'),
+        glow = document.getElementById('tpGlow'), bulb = document.getElementById('tpBulb'), hint = sec.querySelector('.scn-hint');
+    var T = [
+      ['Say what you do in your first line', 'Read your top line to a friend. If they cannot repeat what you sell, rewrite it.'],
+      ['Put a contact button where thumbs reach', 'Add a WhatsApp or call button that stays visible while people scroll.'],
+      ['Small images, fast site', 'Shrink every image before you upload it. If it still looks sharp, it is small enough.'],
+      ['Start your launch early', 'Pick your release date, then count back twelve weeks and plan from there.'],
+      ['Reply quickly, even with a short answer', 'Set a time each day to answer messages, and stick to it.']
+    ];
+    var starts = [.14, .28, .42, .56, .70];
+    var POS = { d: [[470, 40], [730, 70], [470, 190], [730, 220], [600, 345]], m: [[20, 20], [290, 36], [20, 150], [290, 166], [260, 290]] };
+    var ORG = { d: [200, 120], m: [95, 255] };
+    var mode = 'd';
+    cards.innerHTML = T.map(function (t, i) { return '<div class="tp-c"><span>' + (i + 1) + '</span><b>' + esc(t[0]) + '</b></div>'; }).join('');
+    var els = Array.prototype.slice.call(cards.children);
+    var cur = -1;
+    function layout() { els.forEach(function (el, i) { el.style.left = POS[mode][i][0] + 'px'; el.style.top = POS[mode][i][1] + 'px'; }); }
+    function show(i) {
+      if (i === cur) return; cur = i; cap.classList.remove('in');
+      if (i === 0) cap.innerHTML = '<div class="ab-c"><h2>A few ideas, free.</h2><p>Here are five I give people most often.</p></div>';
+      else if (i === 6) cap.innerHTML = '<div class="ab-c"><h2>There are more.</h2><p>Flip the cards below, or ask me about your own project.</p><div class="ct-btns"><a class="btn btn-primary" href="#tips">See all the tips<svg class="ic"><use href="#i-arrow-r"/></svg></a></div></div>';
+      else cap.innerHTML = '<div class="ab-c"><h2>' + esc(T[i - 1][0]) + '</h2><p>' + esc(T[i - 1][1]) + '</p></div>';
+      void cap.offsetWidth; cap.classList.add('in');
+    }
+    function render(p) {
+      var o = ORG[mode], last = -1, pulse = 0;
+      els.forEach(function (el, i) {
+        var t = seg(p, starts[i], starts[i] + .1), q = POS[mode][i];
+        var dx = (o[0] - q[0] - 115) * (1 - t), dy = (o[1] - q[1] - 40) * (1 - t);
+        el.style.opacity = t.toFixed(3);
+        el.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0) rotate(' + ((1 - t) * -14).toFixed(1) + 'deg) scale(' + (.25 + .75 * t).toFixed(3) + ')';
+        if (p >= starts[i]) last = i;
+        var d = p - starts[i]; if (d > 0 && d < .1) pulse = Math.max(pulse, Math.sin(d / .1 * Math.PI));
+      });
+      els.forEach(function (el, i) { el.classList.toggle('on', i === last && p < .9); el.classList.toggle('old', i < last || p >= .9); });
+      var lit = .25 + .75 * Math.min(1, (last + 1) / 5);
+      sec.style.setProperty('--lit', lit.toFixed(2));
+      bulb.style.transform = 'scale(' + (1 + pulse * .1).toFixed(3) + ')';
+      glow.style.opacity = (lit * .9 + pulse * .1).toFixed(2);
+      show(p > .92 ? 6 : last + 1);
+      if (hint) hint.style.opacity = p < .04 ? 1 : 0;
+    }
+    function fit() {
+      var w = window.innerWidth, h = window.innerHeight;
+      var m = w < 700; mode = m ? 'm' : 'd'; layout();
+      var k = m ? Math.min(w / 580, h * .56 / 640) : Math.min(w / 1040, h * .58 / 560);
+      sec.style.setProperty('--k', Math.max(.3, k).toFixed(3));
+      sec.setAttribute('data-m', m ? '1' : '0');
+    }
+    if (reduce) {
+      fit(); window.addEventListener('resize', fit);
+      els.forEach(function (el) { el.style.opacity = 1; el.classList.add('old'); });
+      sec.style.setProperty('--lit', 1); glow.style.opacity = .9; cap.style.display = 'none';
+      list.innerHTML = T.map(function (t) { return '<div><h3>' + esc(t[0]) + '</h3><p>' + esc(t[1]) + '</p></div>'; }).join('');
+      sec.classList.add('static');
+      return;
+    }
+    sec.style.height = '400vh';
+    fit(); window.addEventListener('resize', function () { fit(); });
+    pin(sec, render, 0);
+  }
+  var tsec = document.querySelector('[data-scene="tips"]');
+  if (tsec) tips(tsec);
+
   var gsec = document.querySelector('[data-scene="gallery"]');
   if (gsec) gallery(gsec);
 
