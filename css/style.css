@@ -1444,3 +1444,51 @@ html.seen #preloader{transition-duration:.35s}
 .sec,.fly,.lift,.work,.fly-stage,.lift-stage{overflow-x:clip}
 html{overflow-x:clip}
 @media (max-width:700px){body.pxc-open .fab-wrap{display:none}}
+
+/* ================= v10: FITTED SIZES (smaller type, tighter spacing) ================= */
+body{font-size:15px;line-height:1.6}
+@media (min-width:761px){
+  html{font-size:14.5px}
+  :root{--wrap:1120px}
+  .sec{padding:clamp(56px,6.5vw,88px) 0}
+  .h2{font-size:clamp(1.8rem,3.5vw,2.6rem);line-height:1.08}
+  .sec-head p,.phead-lead{font-size:.98rem}
+  .phead-h{font-size:clamp(1.9rem,4vw,3rem)}
+  .cta-title{font-size:clamp(1.9rem,4vw,3.4rem)}
+  .hs-head .h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+  .fly-intro .h2{font-size:clamp(2rem,5vw,4rem)}
+  .fly-end .h2{font-size:clamp(1.9rem,4.4vw,3.4rem)}
+  .lift-title .h2{font-size:clamp(1.8rem,4.4vw,3.2rem)}
+  .hi-sub{font-size:1rem}
+  .marquee.big .m-item{font-size:clamp(1.3rem,3vw,2.2rem)}
+  /* hero: same design, scaled to fit a laptop screen */
+  .hx{--fs:clamp(2.7rem,min(8.4vw,16.5vh),8.6rem);min-height:max(100svh,600px)}
+  .hx-serif{font-size:clamp(1.9rem,min(3.8vw,8vh),3.6rem)}
+  .hx-h{font-size:clamp(1.2rem,1.7vw,1.5rem)}
+  .hx-p{font-size:.9rem;line-height:1.55}
+  .hx-copy{max-width:250px}
+  .hx-cta{margin-bottom:84px}
+  .hx-bottom{padding-bottom:28px}
+}
+@media (min-width:761px) and (max-height:760px){
+  .hx-cta{margin-bottom:64px}
+  .hx-chip>span{padding:8px 13px;font-size:.78rem}
+}
+@media (max-width:760px){
+  html{font-size:15px}
+  .sec{padding:clamp(48px,12vw,64px) 0}
+  .h2{font-size:clamp(1.7rem,7.4vw,2.2rem)}
+  .phead-h{font-size:clamp(1.8rem,8vw,2.4rem)}
+  .cta-title{font-size:clamp(1.8rem,8vw,2.4rem)}
+  .hx{--fs:17.5vw}
+  .hx-serif{font-size:clamp(1.9rem,9.5vw,2.8rem)}
+  .fly-intro .h2{font-size:clamp(1.9rem,9vw,2.8rem)}
+  .fly-end .h2,.lift-title .h2{font-size:clamp(1.8rem,8.4vw,2.5rem)}
+}
+/* v10 (cont.): other oversized display text */
+.hi-t{font-size:clamp(3rem,min(10.5vw,24vh),7.2rem)}
+.foot-big .m-item{font-size:clamp(2.6rem,8vw,6rem)}
+.proj-big{font-size:clamp(4rem,9vw,6.5rem)}
+.lift-count{font-size:clamp(2.6rem,8vw,5rem)}
+.mono-photo span{font-size:clamp(6rem,16vw,9.5rem)}
+@media (max-width:760px){.hi-t{font-size:clamp(3rem,15vw,4.8rem)}.foot-big .m-item{font-size:clamp(2.4rem,12vw,3.6rem)}}
