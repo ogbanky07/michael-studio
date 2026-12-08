@@ -142,6 +142,29 @@
   </div>
 </section>
 
+<!-- ===================== MICHAEL'S DESK (scroll) ===================== -->
+<section class="scn ab" id="deskScene" data-scene="about" aria-label="Michael's desk, and what is on his shelf">
+  <div class="scn-sticky">
+    <div class="scn-grid" aria-hidden="true"></div>
+    <div class="scn-stage ab-stage" aria-hidden="true">
+      <div class="ab-room" id="abRoom">
+        <div class="ab-win"><i class="moon"></i><b class="s1"></b><b class="s2"></b><b class="s3"></b><b class="s4"></b></div>
+        <div class="ab-shelf s1"></div><div class="ab-shelf s2"></div>
+        <div class="ab-it it1" data-it="0"><svg viewBox="0 0 120 130"><defs><radialGradient id="abg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7fe3ff"/><stop offset="1" stop-color="#3b5bff"/></radialGradient></defs><path d="M60 100v18M36 122h48" stroke="#c9d1ff" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="56" r="46" fill="url(#abg)"/><g class="ab-spin" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"><ellipse cx="60" cy="56" rx="20" ry="46"/><ellipse cx="60" cy="56" rx="38" ry="46"/><path d="M14 56h92M22 32h76M22 80h76"/></g><circle cx="44" cy="40" r="7" fill="#4ade80" opacity=".9"/><circle cx="78" cy="66" r="9" fill="#4ade80" opacity=".9"/></svg></div>
+        <div class="ab-it it2" data-it="1"><svg viewBox="0 0 140 110"><rect x="8" y="76" width="124" height="26" rx="5" fill="#ff5d8f"/><rect x="20" y="50" width="104" height="26" rx="5" fill="#22d3ee" transform="rotate(-3 72 63)"/><rect x="14" y="24" width="96" height="26" rx="5" fill="#7c5cff" transform="rotate(2 62 37)"/><path d="M26 89h40M36 63h36M30 37h30" stroke="rgba(255,255,255,.75)" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <div class="ab-it it3" data-it="2"><svg viewBox="0 0 170 120"><rect x="6" y="10" width="106" height="100" rx="8" fill="#f4f6ff" stroke="#8fa3ff" stroke-width="4"/><rect x="6" y="10" width="106" height="20" rx="8" fill="#dfe3fb"/><circle cx="18" cy="20" r="3" fill="#ff6b8b"/><circle cx="28" cy="20" r="3" fill="#ffc857"/><rect x="18" y="40" width="60" height="9" rx="4" fill="#1b1840"/><rect x="18" y="56" width="82" height="6" rx="3" fill="#b9bfe8"/><rect x="18" y="80" width="38" height="14" rx="7" fill="#7c5cff"/><rect x="104" y="48" width="60" height="62" rx="8" fill="#fff" stroke="#ffc857" stroke-width="4"/><circle cx="134" cy="72" r="11" fill="#22d3ee"/><path d="M114 100l14-14 10 8 14-12" stroke="#7c5cff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="ab-it it4" data-it="3"><svg viewBox="0 0 110 130"><rect x="14" y="4" width="64" height="122" rx="14" fill="#232852" stroke="#8fa3ff" stroke-width="4"/><rect x="22" y="18" width="48" height="92" rx="6" fill="#0f0b36"/><rect x="26" y="30" width="34" height="16" rx="7" fill="#34d399"/><rect x="32" y="52" width="34" height="14" rx="7" fill="#e8ecff"/><rect x="26" y="72" width="26" height="14" rx="7" fill="#34d399"/><g class="ab-ping"><circle cx="84" cy="22" r="14" fill="#ff5d8f"/><path d="M84 29c-7-5-7-10-3-10 2 0 3 2 3 2s1-2 3-2c4 0 4 5-3 10z" fill="#fff"/></g></svg></div>
+        <div class="ab-it it5" data-it="4"><svg viewBox="0 0 150 110"><rect x="6" y="6" width="138" height="98" rx="10" fill="#14103f" stroke="#8fa3ff" stroke-width="4"/><circle cx="22" cy="20" r="3.5" fill="#ff6b8b"/><circle cx="34" cy="20" r="3.5" fill="#ffc857"/><circle cx="46" cy="20" r="3.5" fill="#4ade80"/><text x="75" y="70" text-anchor="middle" font-size="34" font-weight="800" fill="#22d3ee" font-family="monospace">&lt;/&gt;</text><path d="M20 90h50M80 90h30" stroke="#7c5cff" stroke-width="4" stroke-linecap="round"/></svg></div>
+        <div class="ab-mike" id="abMike" data-art="sit"></div>
+        <div class="ab-floor"></div>
+      </div>
+    </div>
+    <div class="ab-cap" id="abCap" aria-live="polite"></div>
+    <div class="scn-hint" aria-hidden="true"><span>Keep scrolling to see my shelf</span><i></i></div>
+  </div>
+  <div class="ab-list" id="abList"></div>
+</section>
+
 <section class="sec" id="about">
   <div class="wrap about-grid">
     <div class="about-visual">
@@ -337,6 +360,7 @@
 <script src="js/buddy.js"></script>
 <script src="js/art.js"></script>
 <script src="js/header.js"></script>
+<script src="js/scenes.js"></script>
 <script src="js/footer.js"></script>
 <script src="js/inspire.js"></script>
 <script src="js/pages3d.js"></script>

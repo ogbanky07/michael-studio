@@ -100,6 +100,16 @@
         '<g transform="translate(102 168)"><rect x="0" y="14" width="22" height="16" rx="4" fill="#f59e0b"/><path class="leaf" d="M11 14C4 6 4 -6 11 -12C18 -6 18 6 11 14Z" fill="#34d399"/><path class="leaf l2" d="M11 14C0 12 -6 4 -4 -4C6 -2 12 4 11 14Z" fill="#10b981"/></g>' +
         '</svg>';
     },
+    sit: function (id) {
+      return '<svg viewBox="86 30 238 230" role="img" aria-label="Illustration: Michael typing at his desk">' +
+        '<g transform="translate(114 44) scale(.72)">' + mike('desk') + '</g>' +
+        '<g><rect x="148" y="138" width="104" height="62" rx="7" fill="#e3e8ff"/><rect x="148" y="138" width="104" height="62" rx="7" fill="none" stroke="#9fb0ff" stroke-width="2"/>' +
+        '<path class="gl" d="M200 152l4.8 9.9 10.8 1.6-7.8 7.6 1.8 10.8-9.6-5.1-9.6 5.1 1.8-10.8-7.8-7.6 10.8-1.6z" fill="' + GOLD + '"/></g>' +
+        '<rect x="96" y="198" width="222" height="16" rx="6" fill="#2b3160"/><rect x="108" y="214" width="10" height="46" fill="#232852"/><rect x="296" y="214" width="10" height="46" fill="#232852"/>' +
+        '<g transform="translate(274 176)"><rect width="20" height="22" rx="4" fill="#ff8aa8"/><path d="M20 6h5a5 5 0 0 1 0 10h-5" fill="none" stroke="#ff8aa8" stroke-width="3"/>' +
+        '<path class="steam" d="M6 -4q-4 -6 0 -12M13 -4q-4 -6 0 -12" stroke="rgba(255,255,255,.6)" stroke-width="2" fill="none" stroke-linecap="round"/></g>' +
+        '</svg>';
+    },
     launch: function (id) {
       return '<svg viewBox="0 0 400 300" role="img" aria-label="Illustration: Michael with a megaphone, launching a book and a brand">' +
         '<defs><radialGradient id="l' + id + '" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#22d3ee" stop-opacity=".4"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>' +

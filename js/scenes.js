@@ -135,6 +135,58 @@
     fit(); window.addEventListener('resize', function () { fit(); });
     pin(sec, render, 0);
   }
+
+  /* ---------- ABOUT: Michael's desk, shelf fills up ---------- */
+  function about(sec) {
+    var room = document.getElementById('abRoom'), cap = document.getElementById('abCap'), list = document.getElementById('abList'), hint = sec.querySelector('.scn-hint');
+    var its = Array.prototype.slice.call(room.querySelectorAll('.ab-it'));
+    var T = [
+      ['Hi, I\u2019m Michael.', 'A one person studio. The person you message is the person who does the work.'],
+      ['Clients in six countries.', 'The United States, the UAE, India, Australia, Germany and Portugal.'],
+      ['Book launches.', 'Press releases, media kits, trailers, tours, radio and podcast bookings.'],
+      ['Websites that work.', 'WordPress, Shopify, Webflow, Framer, or plain code when a builder would only get in the way.'],
+      ['One person to talk to.', 'Message me on WhatsApp. I reply myself.'],
+      ['AI where it earns its place.', 'I add it to products that need it, not ones that only want to say they have it.']
+    ];
+    var starts = [.12, .27, .42, .57, .72];
+    var cur = -1;
+    function show(i) {
+      if (i === cur) return; cur = i;
+      cap.classList.remove('in');
+      if (i === 6) cap.innerHTML = '<div class="ab-c"><h2>Want to work together?</h2><p>Tell me what you are making and I will tell you how I would do it.</p><a class="btn btn-primary" href="contact.html">Book a Free Consultation<svg class="ic"><use href="#i-arrow-r"/></svg></a></div>';
+      else cap.innerHTML = '<div class="ab-c"><h2>' + esc(T[i][0]) + '</h2><p>' + esc(T[i][1]) + '</p></div>';
+      void cap.offsetWidth; cap.classList.add('in');
+    }
+    function render(p) {
+      var last = -1;
+      its.forEach(function (el, i) {
+        var t = seg(p, starts[i], starts[i] + .1);
+        el.style.setProperty('--t', t.toFixed(3));
+        if (p >= starts[i]) last = i;
+      });
+      its.forEach(function (el, i) { el.classList.toggle('on', i === last); });
+      show(p > .9 ? 6 : last + 1);
+      if (hint) hint.style.opacity = p < .04 ? 1 : 0;
+    }
+    function fit() {
+      var w = window.innerWidth, h = window.innerHeight;
+      var k = w < 700 ? Math.min(w / 560, h * .56 / 640) : Math.min(w / 1040, h * .58 / 560);
+      sec.style.setProperty('--k', Math.max(.3, k).toFixed(3));
+    }
+    if (reduce) {
+      its.forEach(function (el) { el.style.setProperty('--t', 1); });
+      cap.style.display = 'none';
+      list.innerHTML = T.slice(1).map(function (t) { return '<div><h3>' + esc(t[0]) + '</h3><p>' + esc(t[1]) + '</p></div>'; }).join('');
+      sec.classList.add('static'); fit(); window.addEventListener('resize', fit);
+      return;
+    }
+    sec.style.height = '420vh';
+    fit(); window.addEventListener('resize', fit);
+    pin(sec, render, 0);
+  }
+  var asec = document.querySelector('[data-scene="about"]');
+  if (asec) about(asec);
+
   var gsec = document.querySelector('[data-scene="gallery"]');
   if (gsec) gallery(gsec);
 
