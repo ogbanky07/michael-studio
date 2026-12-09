@@ -24,6 +24,7 @@ window.SITE = {
     "WordPress & E-commerce Expert",
     "AI & LLM Solutions Builder",
     "Book Launch & Author Marketing",
+    "Social Media Management",
     "Go-to-Market Strategist"
   ],
 

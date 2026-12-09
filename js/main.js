@@ -212,7 +212,7 @@
       const html = half.map((t) => `<span class="m-item">${esc(t)}</span>`).join('');
       el$(id).innerHTML = html + html;
     };
-    fill('#marqueeTop', ['Websites', 'E-commerce', 'AI Solutions', 'WordPress', 'Full Stack', 'Book Launches', 'Press Releases', 'Media Kits', 'Social Media', 'UI/UX Design', 'SEO'], 2);
+    fill('#marqueeTop', ['Websites', 'E-commerce', 'AI Solutions', 'WordPress', 'Full Stack', 'Book Launches', 'Press Releases', 'Media Kits', 'Social Media Management', 'UI/UX Design', 'SEO'], 2);
     const tools = S.tools || [];
     fill('#toolsA', tools, 2);
     fill('#toolsB', tools.slice().reverse(), 2);
