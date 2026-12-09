@@ -80,7 +80,8 @@
     sec.style.height = (100 + n * 44) + 'vh';
     track.innerHTML = list.map(function (p, i) {
       var c = p.colors || ['#7c5cff', '#22d3ee'];
-      return '<button type="button" class="gw-frame" data-i="' + i + '" aria-label="' + esc(p.title) + '" style="background:linear-gradient(150deg,' + c[0] + ',' + c[1] + ')">' +
+      var bg = p.poster ? 'linear-gradient(180deg,rgba(5,6,22,.15),rgba(5,6,22,.78)),url(' + esc(p.poster) + ') center/cover' : 'linear-gradient(150deg,' + c[0] + ',' + c[1] + ')';
+      return '<button type="button" class="gw-frame" data-i="' + i + '" aria-label="' + esc(p.title) + '" style="background:' + bg + '">' +
         '<svg class="ic"><use href="#i-' + esc(p.icon || 'layout') + '"/></svg><small>' + esc(p.label || '') + '</small><b>' + esc(p.title) + '</b></button>';
     }).join('');
     dots.innerHTML = list.map(function () { return '<i></i>'; }).join('');
@@ -100,6 +101,7 @@
       var p = list[i];
       info.innerHTML = '<div class="gw-i"><span class="gw-lab">' + esc(p.label || '') + '</span><h2>' + esc(p.title) + '</h2><p>' + esc(p.text || '') + '</p>' +
         '<div class="gw-tags">' + (p.tags || []).slice(0, 4).map(function (t) { return '<em>' + esc(t) + '</em>'; }).join('') + '</div>' +
+        (p.video ? '<button type="button" class="btn btn-primary gw-live" data-trailer="' + esc(p.video) + '" data-poster="' + esc(p.poster || '') + '" data-title="' + esc(p.title) + '">Watch the trailer<svg class="ic"><use href="#i-arrow-r"/></svg></button>' : '') +
         (p.url ? '<a class="btn btn-primary gw-live" href="' + esc(p.url) + '" target="_blank" rel="noopener">View live site<svg class="ic"><use href="#i-arrow-ur"/></svg></a>' : '') + '</div>';
     }
     track.addEventListener('click', function (e) {

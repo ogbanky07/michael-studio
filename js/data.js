@@ -377,6 +377,27 @@ window.SITE = {
       url: "https://www.theempowermentqueen.org/"
     },
     {
+      title: "Memoir Book Trailer",
+      label: "Book trailer · 2 min video",
+      filters: ["book", "design"],
+      colors: ["#1e2a5e", "#0b1030"],
+      icon: "phone",
+      poster: "assets/mujiba-trailer-poster.webp",
+      video: "assets/mujiba-trailer.mp4",
+      text: "A two-minute cinematic trailer for a memoir. Slow, warm scenes, a title card, a narrated story and an end card with the cover, the formats and the book's web address, made to run on YouTube, social media and the author's own site.",
+      tags: ["Book trailer", "Cinematic", "Video", "Book launch"]
+    },
+    {
+      title: "PeptiKing",
+      label: "Online store · built with Next.js",
+      filters: ["web"],
+      colors: ["#0ea5e9", "#0c4a6e"],
+      icon: "bag",
+      text: "A custom-coded online store for laboratory supplies. Products are sorted by category, shoppers can check out as a guest or sign in to an order dashboard, each product links to its lab report, and shipping rules change by country. An interactive 3D vial viewer lets buyers compare products.",
+      tags: ["Next.js", "E-commerce", "Custom build", "3D viewer"],
+      url: "https://peptiking.com/"
+    },
+    {
       title: "DIFC Court Lawyers",
       label: "Speed optimization · Dubai, UAE",
       filters: ["web", "wordpress"],
@@ -429,15 +450,6 @@ window.SITE = {
       icon: "grid",
       text: "An eight-page author media kit with bios at three lengths, four story angles, suggested interview questions, coverage history and downloadable assets.",
       tags: ["Media kit", "Author bio", "Story angles", "Design"]
-    },
-    {
-      title: "Cinematic Book Trailer",
-      label: "Book trailer · video",
-      filters: ["book", "design"],
-      colors: ["#f43f5e", "#881337"],
-      icon: "phone",
-      text: "A book trailer cut in both widescreen and vertical, with a pre-order end card, made to run on YouTube, TikTok and Reels.",
-      tags: ["Book trailer", "Video", "Vertical cut", "BookTok"]
     },
     {
       title: "German ARC Reader Campaign",

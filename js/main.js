@@ -122,7 +122,7 @@
     el$('#workGrid').innerHTML = projects.map((p, i) =>
       `<article class="pw hs-card" data-filters="${(p.filters || []).join(' ')}">
         <button class="proj" data-i="${i}" data-cursor="View" style="--c1:${p.colors[0]};--c2:${p.colors[1]}" aria-label="${esc(p.title)} - open details">
-          <div class="proj-art">
+          <div class="proj-art"${p.poster ? ` style="background:linear-gradient(180deg,rgba(5,6,22,.15),rgba(5,6,22,.7)),url(${esc(p.poster)}) center/cover"` : ''}>
             <span class="proj-num">${pad(i)}</span><span class="proj-go">${ic('arrow-ur')}</span>
             <span class="proj-big">${pad(i)}</span>
             <span class="proj-ico">${ic(p.icon || 'layout')}</span>
@@ -543,13 +543,14 @@
     function fill(i) {
       cur = (i + projects.length) % projects.length;
       const p = projects[cur];
-      $('#mArt').style.background = `linear-gradient(135deg,${p.colors[0]},${p.colors[1]})`;
+      $('#mArt').style.background = p.poster ? `linear-gradient(180deg,rgba(5,6,22,.1),rgba(5,6,22,.55)),url(${p.poster}) center/cover` : `linear-gradient(135deg,${p.colors[0]},${p.colors[1]})`;
       $('#mArt').innerHTML = `<span class="proj-ico">${ic(p.icon || 'layout')}</span>`;
       $('#mLabel').textContent = p.label;
       $('#mTitle').textContent = p.title;
       $('#mText').textContent = p.text;
       $('#mTags').innerHTML = (p.tags || []).map((t) => `<span>${esc(t)}</span>`).join('');
       $('#mCta').innerHTML =
+        (p.video ? `<button type="button" class="btn btn-primary" data-trailer="${esc(p.video)}" data-poster="${esc(p.poster || '')}" data-title="${esc(p.title)}">Watch the trailer${ic('arrow-r')}</button>` : '') +
         (p.url ? `<a class="btn btn-primary" href="${esc(p.url)}" target="_blank" rel="noopener">View live site${ic('arrow-ur')}</a>` : '') +
         `<a class="btn btn-ghost" href="#contact" data-go>Start a similar project</a>`;
     }
