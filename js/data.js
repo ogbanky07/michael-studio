@@ -429,15 +429,6 @@ window.SITE = {
       tags: ["Social media", "Content", "Scheduling", "Fitness"]
     },
     {
-      title: "Safe Tree Services",
-      label: "Divi build & fixes · Brisbane, Australia",
-      filters: ["web", "wordpress"],
-      colors: ["#22c55e", "#14532d"],
-      icon: "layout",
-      text: "Divi 5 repairs and new service pages for an Australian tree removal company, bringing a broken template back into shape.",
-      tags: ["WordPress", "Divi 5", "Service pages"]
-    },
-    {
       title: "Memoir Launch Campaign",
       label: "Full book launch · in progress",
       filters: ["book", "growth"],
