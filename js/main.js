@@ -544,7 +544,7 @@
   function work() {
     if (!$('#workGrid') || !$('#modal')) return { isOpen: () => false, close() {}, prev() {}, next() {} };
     const wraps = $$('.pw'), projects = S.projects || [];
-    const LIMIT = 6; let curF = 'all', expanded = false;
+    const LIMIT = 9; let curF = 'all', expanded = false;
     const more = $('#wkMore');
     function applyFilter(animate) {
       let shown = 0, total = 0;

@@ -424,6 +424,72 @@ window.SITE = {
       url: "https://robinhoodmortgages.co.uk/first-time-buyer/"
     },
     {
+      title: "Kanny's Restaurant & Lounge",
+      shot: "assets/sites/kannys.webp",
+      label: "Restaurant website · Dallas, USA",
+      filters: ["web"],
+      colors: ["#16a34a", "#14532d"],
+      icon: "layout",
+      text: "A website for a Nigerian restaurant and lounge in Dallas. Visitors can see the menu, order online or call to order, check the opening hours and send a reservation request.",
+      tags: ["Restaurant", "Online ordering", "Menu", "USA"],
+      url: "https://kannysrestaurant.com/"
+    },
+    {
+      title: "Proactive Care Services",
+      shot: "assets/sites/proactive.webp",
+      label: "Care provider website · Kent, UK",
+      filters: ["web"],
+      colors: ["#2f7a56", "#14392b"],
+      icon: "layout",
+      text: "A website for a children's home and 16+ supported accommodation in Kent. It explains the two services, sets out the four steps a social worker follows to make a referral, and gives people a clear way to make an enquiry.",
+      tags: ["Care provider", "Referral steps", "Careers", "UK"],
+      url: "https://proactivecareservicesltd.co.uk/"
+    },
+    {
+      title: "Arise and Shine Group",
+      shot: "assets/sites/ariseshine.webp",
+      label: "Care services website · London, UK",
+      filters: ["web"],
+      colors: ["#1e3a8a", "#172554"],
+      icon: "layout",
+      text: "A website for a UK care provider offering personal care, supported living and live-in care. It shows how care starts in four steps, lets people book an appointment, and gives job seekers a place to send their CV.",
+      tags: ["Care services", "Appointment booking", "Job applications", "UK"],
+      url: "https://ariseandshinegroupsltd.co.uk/"
+    },
+    {
+      title: "Best Handz Professionals",
+      shot: "assets/sites/besthandz.webp",
+      label: "AV consulting website · Fort Worth, USA",
+      filters: ["web"],
+      colors: ["#d99a2b", "#1c1917"],
+      icon: "layout",
+      text: "A website for an audiovisual consulting firm in Fort Worth, Texas. It covers AV installation, equipment rental, home cinema setup and audio production, with a gallery, a projects page and a quote button.",
+      tags: ["AV consulting", "Gallery", "Quote button", "USA"],
+      url: "https://besthandzpro.com/"
+    },
+    {
+      title: "Breath Communications",
+      shot: "assets/sites/breath.webp",
+      label: "Engineering company website · Lagos, Nigeria",
+      filters: ["web"],
+      colors: ["#84cc16", "#14403a"],
+      icon: "layout",
+      text: "A website for a power engineering company in Lagos and Abuja that sells, installs and services generators. It lists the services, products and engine brands, and makes it easy to request a quote or call an engineer.",
+      tags: ["Engineering", "Products", "Quote requests", "Nigeria"],
+      url: "https://www.breathcommsltd.com/"
+    },
+    {
+      title: "Skypole Window Cleaning",
+      shot: "assets/sites/skypole.webp",
+      label: "Window cleaning website · Toronto, Canada",
+      filters: ["web"],
+      colors: ["#0ea5e9", "#075985"],
+      icon: "layout",
+      text: "A website for a window cleaning company in Toronto. The front page puts a free quote form beside the headline, then shows reviews, services, how the process works, recent projects and common questions.",
+      tags: ["Quote form", "Services", "Reviews", "Canada"],
+      url: "https://skypole.ca/"
+    },
+    {
       title: "KHA by Pancha Elements",
       label: "Go-to-market strategy · India",
       filters: ["growth"],
