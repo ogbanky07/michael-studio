@@ -80,7 +80,7 @@
         </button>
         <div class="svc-body"><div><div class="svc-body-in">
           <span class="svc-bicon">${ic(s.icon || 'code')}</span>
-          <div><p>${esc(s.text)}</p><div class="tags">${(s.tags || []).map((t) => `<span>${esc(t)}</span>`).join('')}</div></div>
+          <div><p>${esc(s.text)}</p><div class="tags">${(s.tags || []).map((t) => `<span>${esc(t)}</span>`).join('')}</div>${s.link ? `<a class="btn btn-ghost" href="${esc(s.link)}" style="margin-top:16px">See the full page${ic('arrow-r')}</a>` : ''}</div>
         </div></div></div>
       </li>`).join('');
 
@@ -105,7 +105,7 @@
 
     /* process */
     const stepsEl = $('#steps');
-    if (stepsEl) stepsEl.insertAdjacentHTML('beforeend', (S.process || []).map((s, i) =>
+    if (stepsEl && !stepsEl.hasAttribute('data-static')) stepsEl.insertAdjacentHTML('beforeend', (S.process || []).map((s, i) =>
       `<li class="step reveal" style="--d:${i * 0.08}s"><b>${pad(i)}</b><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>${(s.get || []).length ? `<div class="step-get"><small>You get</small><ul>${s.get.map((g) => `<li>${ic('check')}${esc(g)}</li>`).join('')}</ul></div>` : ''}</li>`
     ).join(''));
 
@@ -219,7 +219,7 @@
     fill('#footMarq', ["Let's build something great", "Let's talk"], 2);
 
     /* faq */
-    el$('#faqList').innerHTML = (S.faqs || []).map((f, i) =>
+    if (!(el$('#faqList').hasAttribute && el$('#faqList').hasAttribute('data-static'))) el$('#faqList').innerHTML = (S.faqs || []).map((f, i) =>
       `<div class="faq-item reveal ${i === 0 ? 'open' : ''}" style="--d:${i * 0.06}s">
         <button class="faq-q" aria-expanded="${i === 0}"><span>${esc(f.q)}</span><span class="faq-ico">${ic('plus')}</span></button>
         <div class="faq-a"><div><p>${esc(f.a)}</p></div></div>

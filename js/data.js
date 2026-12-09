@@ -128,10 +128,11 @@ window.SITE = {
     },
     {
       icon: "trend",
-      title: "Social Media Management & Growth",
+      title: "Social Media Management",
       group: "launch",
-      text: "Monthly content, scheduling, community management and organic growth on TikTok, Instagram and the rest. BookTok and Bookstagram included.",
-      tags: ["TikTok", "Instagram", "BookTok", "Scheduling", "Community"]
+      link: "social.html",
+      text: "Monthly content plans, captions, posts, short videos, scheduling and replies on Instagram, TikTok, Facebook, YouTube and LinkedIn. For authors, coaches and businesses.",
+      tags: ["Instagram", "TikTok", "Facebook", "YouTube", "LinkedIn"]
     },
     {
       icon: "sliders",

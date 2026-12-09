@@ -70,6 +70,61 @@
   }
 
 
+  /* ---------- SOCIAL: a month of posts comes together on a phone ---------- */
+  function social(sec) {
+    var phone = document.getElementById('swPhone'), cal = document.getElementById('swCal'), chipBox = document.getElementById('swChips');
+    var lb = sec.querySelector('.sw-b'), lc = sec.querySelector('.sw-c'), ld = sec.querySelector('.sw-d');
+    var posts = [].slice.call(sec.querySelectorAll('.sw-post')), cms = [].slice.call(sec.querySelectorAll('.sw-cm')), bars = [].slice.call(sec.querySelectorAll('.sw-bars b'));
+    var badge = sec.querySelector('.sw-badge'), hint = sec.querySelector('.scn-hint');
+    var cols = ['#7c5cff', '#22d3ee', '#ff7aa8', '#ffc857', '#4ade80'];
+    var cells = [];
+    for (var i = 0; i < 28; i++) {
+      var c = document.createElement('i');
+      if (i % 3 === 1 || i % 7 === 4) { c.className = 'p'; c.style.setProperty('--c', cols[i % cols.length]); }
+      cal.appendChild(c); cells.push(c);
+    }
+    var names = ['Instagram', 'TikTok', 'Facebook', 'YouTube', 'LinkedIn'];
+    var wide = window.innerWidth >= 700;
+    var pos = wide ? [[-330, -170, 140], [340, -120, 200], [-360, 90, 240], [350, 140, 120], [-250, 250, 300]] : [[-165, -190, 140], [170, -130, 200], [-170, 120, 240], [170, 190, 120], [-110, 250, 300]];
+    names.forEach(function (n, i) {
+      var c = document.createElement('div');
+      c.className = 'bw-chip';
+      c.style.cssText = '--x:' + pos[i][0] + 'px;--y:' + pos[i][1] + 'px;--z:' + pos[i][2] + 'px;--i:' + i;
+      c.innerHTML = '<span>' + n + '</span>';
+      chipBox.appendChild(c);
+    });
+    var barH = [34, 52, 44, 70, 62];
+    function fade(el, t, dy) { el.style.opacity = t.toFixed(3); el.style.transform = 'translateY(' + (dy * (1 - t)).toFixed(1) + 'px)'; }
+    function render(p) {
+      var turn = 1 - seg(p, .04, .84);
+      phone.style.transform = 'rotateX(' + (6 * turn).toFixed(2) + 'deg) rotateY(' + (-26 * turn).toFixed(2) + 'deg) scale(' + (1 + .04 * seg(p, .86, 1)).toFixed(3) + ')';
+      cells.forEach(function (c, i) {
+        var t = seg(p, .05 + i * .005, .12 + i * .005);
+        c.style.opacity = (.25 + .75 * t).toFixed(3); c.style.transform = 'scale(' + (.7 + .3 * t).toFixed(3) + ')';
+      });
+      var tb = seg(p, .24, .42) * (1 - seg(p, .48, .56));
+      lb.style.opacity = tb.toFixed(3); lb.style.transform = 'translateY(' + (36 * (1 - seg(p, .24, .42))).toFixed(1) + 'px)';
+      var tc = 1 - seg(p, .74, .8);
+      lc.style.opacity = tc.toFixed(3);
+      posts.forEach(function (el, i) { fade(el, seg(p, .46 + i * .06, .58 + i * .06), 40); });
+      cms.forEach(function (el, i) { fade(el, seg(p, .74 + i * .05, .84 + i * .05), 30); });
+      ld.style.opacity = seg(p, .74, .8).toFixed(3);
+      bars.forEach(function (b, i) { b.style.height = (barH[i] * seg(p, .8 + i * .02, .94)).toFixed(1) + 'px'; });
+      badge.style.opacity = seg(p, .86, .94).toFixed(3);
+      badge.style.transform = 'translateY(' + (20 * (1 - seg(p, .86, .94))).toFixed(1) + 'px)';
+      beat(sec, p < .22 ? 'a' : p < .46 ? 'b' : p < .74 ? 'c' : 'd');
+      if (hint) hint.style.opacity = p < .04 ? 1 : 0;
+    }
+    function fit() {
+      var w = window.innerWidth, h = window.innerHeight;
+      var k = w < 700 ? Math.min(w / 520, h / 1000) : Math.min(w / 900, h / 1000);
+      sec.style.setProperty('--k', Math.max(.4, k).toFixed(3));
+    }
+    fit(); window.addEventListener('resize', fit);
+    pin(sec, render, .95);
+  }
+
+
   /* ---------- GALLERY: Michael walks past the projects ---------- */
   function gallery(sec) {
     var track = document.getElementById('gwTrack'), wall = document.getElementById('gwWall'), mike = document.getElementById('gwMike'),
@@ -334,4 +389,7 @@
 
   var sec = document.querySelector('[data-scene="build"]');
   if (sec) build(sec);
+
+  var ssec = document.querySelector('[data-scene="social"]');
+  if (ssec) social(ssec);
 })();

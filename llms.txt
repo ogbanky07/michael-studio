@@ -12,6 +12,7 @@ Site: https://michael-studio-five.vercel.app/
 - index.html: overview
 - services.html: the build side
 - launch.html: books, press and launch work
+- social.html: social media management for authors, coaches and businesses (Instagram, TikTok, Facebook, YouTube, LinkedIn)
 - work.html: selected projects
 - about.html: about Michael
 - contact.html: how to reach him
