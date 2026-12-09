@@ -43,7 +43,7 @@
     book: ["Got a book coming? This part is for you.", "Press, trailers, tours. The lot."],
     toolbox: ["Whatever your site runs on, he can work on it."],
     process: ["Five steps. No surprises."],
-    work: ["Keep scrolling and the work slides past.", "Click a card to open the details."],
+    work: ["Pick a filter to see just one kind of work.", "Click a card to open the details."],
     why: ["No account managers. Just Michael."],
     ways: ["Fixed price, hourly, launch or monthly."],
     reviews: ["Want references? Just ask Michael."],

@@ -119,16 +119,31 @@
       `<button class="filter ${i === 0 ? 'on' : ''}" role="tab" aria-selected="${i === 0}" data-f="${k}">${k === 'all' ? 'All' : names[k]}<small>${counts[k]}</small></button>`
     ).join('');
 
+    const play = '<span class="wk-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>';
+    const mockup = (p, i) => {
+      const f = p.filters || [], t = esc(p.title), short = esc(p.title.split(' ').slice(0, 2).join(' '));
+      if (p.poster || p.image) return `<img class="wk-img" src="${esc(p.poster || p.image)}" alt="" loading="lazy" decoding="async">${p.video ? play : ''}`;
+      if (f.includes('web')) {
+        let host = ''; try { host = new URL(p.url).hostname.replace(/^www\./, ''); } catch (e) {}
+        return `<div class="mk mk-web v${i % 3}"><div class="mk-bar"><i></i><i></i><i></i><span>${esc(host)}</span></div><div class="mk-page"><div class="mk-nav"><b>${short}</b><u></u><u></u><u></u></div><div class="mk-hero"><div class="mk-copy"><h4>${t}</h4><s></s><s></s><em></em></div><div class="mk-img"></div></div><div class="mk-tiles"><s></s><s></s><s></s></div></div></div>`;
+      }
+      if (f.includes('book')) return `<div class="mk mk-book"><div class="mk-cover"><small>${esc((p.tags || [])[0] || '')}</small><h4>${t}</h4><i></i></div></div>`;
+      if (f.includes('growth') || f.includes('marketing')) return `<div class="mk mk-mkt"><div class="mk-phone"><div class="mk-post"><span class="mk-av"></span><s></s></div><div class="mk-pic"></div><div class="mk-row"><i></i><i></i><s></s></div></div><div class="mk-chart"><b></b><b></b><b></b><b></b><b></b></div></div>`;
+      return `<div class="mk mk-slide"><div class="mk-sl"><h4>${t}</h4><s></s><s></s><div class="mk-bars"><b></b><b></b><b></b><b></b></div></div></div>`;
+    };
     el$('#workGrid').innerHTML = projects.map((p, i) =>
-      `<article class="pw hs-card" data-filters="${(p.filters || []).join(' ')}">
-        <button class="proj" data-i="${i}" data-cursor="View" style="--c1:${p.colors[0]};--c2:${p.colors[1]}" aria-label="${esc(p.title)} - open details">
-          <div class="proj-art"${p.poster ? ` style="background:linear-gradient(180deg,rgba(5,6,22,.15),rgba(5,6,22,.7)),url(${esc(p.poster)}) center/cover"` : ''}>
-            <span class="proj-num">${pad(i)}</span><span class="proj-go">${ic('arrow-ur')}</span>
-            <span class="proj-big">${pad(i)}</span>
-            <span class="proj-ico">${ic(p.icon || 'layout')}</span>
+      `<article class="pw wk" data-filters="${(p.filters || []).join(' ')}">
+        <button class="proj" data-i="${i}" style="--c1:${p.colors[0]};--c2:${p.colors[1]}" aria-label="${esc(p.title)} - open details">
+          <div class="wk-art">
+            ${mockup(p, i)}
+            ${p.video ? '<span class="wk-chip">Trailer</span>' : (p.url ? '<span class="wk-chip"><i></i>Live site</span>' : '')}
           </div>
-          <div class="proj-info"><small>${esc(p.label)}</small><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>
-          <span class="proj-glare"></span>
+          <div class="wk-body">
+            <small>${esc(p.label)}</small>
+            <h3>${esc(p.title)}</h3>
+            <p>${esc(p.text)}</p>
+            <span class="wk-go">View details${ic('arrow-ur')}</span>
+          </div>
         </button>
       </article>`).join('');
 
@@ -525,18 +540,33 @@
   function work() {
     if (!$('#workGrid') || !$('#modal')) return { isOpen: () => false, close() {}, prev() {}, next() {} };
     const wraps = $$('.pw'), projects = S.projects || [];
+    const LIMIT = 6; let curF = 'all', expanded = false;
+    const more = $('#wkMore');
+    function applyFilter(animate) {
+      let shown = 0, total = 0;
+      wraps.forEach((w) => {
+        const match = curF === 'all' || w.dataset.filters.split(' ').includes(curF);
+        if (match) total++;
+        const show = match && (expanded || total <= LIMIT);
+        w.classList.toggle('hide', !show);
+        w.classList.remove('pop');
+        if (show) { shown++; if (animate) { void w.offsetWidth; w.style.setProperty('--d', (shown * 0.05) + 's'); w.classList.add('pop'); } }
+      });
+      if (more) {
+        more.hidden = total <= LIMIT;
+        more.textContent = expanded ? 'Show fewer projects' : `Show all ${total} projects`;
+        more.setAttribute('aria-expanded', String(expanded));
+      }
+    }
     $$('.filter').forEach((btn) => btn.addEventListener('click', () => {
       $$('.filter').forEach((b) => { b.classList.toggle('on', b === btn); b.setAttribute('aria-selected', String(b === btn)); });
-      const f = btn.dataset.f; let n = 0;
-      wraps.forEach((w) => {
-        const show = f === 'all' || w.dataset.filters.split(' ').includes(f);
-        w.classList.toggle('hide', !show);
-        w.classList.add('in');
-        w.classList.remove('pop');
-        if (show) { void w.offsetWidth; w.style.setProperty('--d', (n++ * 0.06) + 's'); w.classList.add('pop'); }
-      });
-      if (window.FX) FX.refreshShowcase(true);
+      curF = btn.dataset.f; expanded = false; applyFilter(true);
     }));
+    if (more) more.addEventListener('click', () => {
+      expanded = !expanded; applyFilter(expanded);
+      if (!expanded) { const g = $('#work'); if (g) g.scrollIntoView({ block: 'start' }); }
+    });
+    applyFilter(false);
 
     const modal = $('#modal');
     let cur = 0, opener = null;
