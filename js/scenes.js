@@ -99,7 +99,8 @@
       }
       var p = list[i];
       info.innerHTML = '<div class="gw-i"><span class="gw-lab">' + esc(p.label || '') + '</span><h2>' + esc(p.title) + '</h2><p>' + esc(p.text || '') + '</p>' +
-        '<div class="gw-tags">' + (p.tags || []).slice(0, 4).map(function (t) { return '<em>' + esc(t) + '</em>'; }).join('') + '</div></div>';
+        '<div class="gw-tags">' + (p.tags || []).slice(0, 4).map(function (t) { return '<em>' + esc(t) + '</em>'; }).join('') + '</div>' +
+        (p.url ? '<a class="btn btn-primary gw-live" href="' + esc(p.url) + '" target="_blank" rel="noopener">View live site<svg class="ic"><use href="#i-arrow-ur"/></svg></a>' : '') + '</div>';
     }
     track.addEventListener('click', function (e) {
       var b = e.target.closest('.gw-frame'); if (!b) return;

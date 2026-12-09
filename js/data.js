@@ -367,6 +367,16 @@ window.SITE = {
       url: "https://alevongreen.com/services/tree-trimming/"
     },
     {
+      title: "The Empowerment Queen",
+      label: "Author website · memoir launch",
+      filters: ["web", "book"],
+      colors: ["#c8820b", "#7c2d12"],
+      icon: "star",
+      text: "The home for an empowerment author and speaker. Her memoir, book tour and signings, media page, bookings, blog and shop all sit in one site, so a reader, a journalist or an event host can each find what they came for.",
+      tags: ["Author website", "Memoir launch", "Book tour", "Media page", "Shop"],
+      url: "https://www.theempowermentqueen.org/"
+    },
+    {
       title: "DIFC Court Lawyers",
       label: "Speed optimization · Dubai, UAE",
       filters: ["web", "wordpress"],
