@@ -63,7 +63,7 @@
       '<div class="bk">' +
         '<div class="bk-side"><div data-art="call"></div>' +
           '<h3>Pick a time that suits you</h3>' +
-          '<p>A ' + B.slot + ' minute call, free. You choose the day and time, I confirm it on WhatsApp.</p>' +
+          '<p>A ' + B.slot + ' minute call, free. You choose the day and time, I confirm it by email or WhatsApp.</p>' +
           '<ul class="bk-facts"><li><b>Takes</b> ' + B.slot + ' minutes</li><li><b>Days</b> ' + (B.days.length === 7 ? 'Every day' : B.days.map(function (d) { return DAYS[d]; }).join(', ')) + '</li><li><b>My hours</b> ' + (B.from === 0 && B.to === 24 ? 'Always available' : (B.from > 12 ? B.from - 12 : B.from) + (B.from >= 12 ? ' PM' : ' AM') + ' to ' + (B.to > 12 ? B.to - 12 : B.to) + (B.to >= 12 ? ' PM' : ' AM') + ' ' + esc(B.tzName)) + '</li></ul>' +
         '</div>' +
         '<div class="bk-main">' +
@@ -79,8 +79,9 @@
           '<div class="bk-sum" id="bkSum"></div>' +
           '<label>Your name*<input name="name" type="text" required autocomplete="name" placeholder="Your name"></label>' +
           '<fieldset><legend>How should we talk?</legend><div class="chips" id="bkTypes">' + TYPES.map(function (t, i) { return '<button type="button" class="chip-opt" aria-pressed="' + (i === 0) + '">' + t + '</button>'; }).join('') + '</div></fieldset>' +
+          '<label>Your email or WhatsApp number*<input name="contact" type="text" required autocomplete="email" placeholder="So I can confirm the time with you"></label>' +
           '<label>What is it about? (optional)<textarea name="about" rows="3" placeholder="A website, a book launch, a quick question..."></textarea></label>' +
-          '<div class="bk-actions"><button type="submit" class="btn btn-primary" data-magnetic>Send request on WhatsApp</button><button type="button" class="btn btn-glass" id="bkMail">Send by email</button></div>' +
+          '<div class="bk-actions"><button type="submit" class="btn btn-primary" data-magnetic>Send my request</button><button type="button" class="btn btn-glass" id="bkWa">Send on WhatsApp instead</button></div>' +
           '<p class="form-note" id="bkNote" role="status"></p>' +
         '</form>' +
         '<div class="bk-done" id="bkDone" hidden></div>' +
@@ -135,9 +136,10 @@
     });
 
     function message() {
-      var f = new FormData(form), name = (f.get('name') || '').toString().trim(), about = (f.get('about') || '').toString().trim();
+      var f = new FormData(form), name = (f.get('name') || '').toString().trim(), about = (f.get('about') || '').toString().trim(), contact = (f.get('contact') || '').toString().trim();
       return 'Hi Michael, I would like to book a ' + B.slot + ' minute call.\n\n' +
         'Name: ' + name + '\n' +
+        (contact ? 'Reach me on: ' + contact + '\n' : '') +
         'Date: ' + localDate(slot) + '\n' +
         'Time: ' + localTime(slot) + ' (my time' + (myTz ? ', ' + myTz.replace(/_/g, ' ') : '') + ')\n' +
         'That is: ' + lagosTime(slot) + ' ' + B.tzName + '\n' +
@@ -145,41 +147,63 @@
         (about ? 'About: ' + about + '\n' : '') +
         '\nPlease confirm if this time works.';
     }
-    function valid() {
-      var n = $('[name=name]', form);
+    function valid(needContact) {
+      var n = $('[name=name]', form), c = $('[name=contact]', form);
       if (!slot) return false;
       if (!n.value.trim()) { $('#bkNote', root).textContent = 'Please add your name.'; n.focus(); return false; }
+      if (needContact && !c.value.trim()) { $('#bkNote', root).textContent = 'Please add your email or WhatsApp number so I can confirm the time.'; c.focus(); return false; }
       $('#bkNote', root).textContent = ''; return true;
     }
     function ics() {
       var end = slot + B.slot * 60000;
       var txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Michael Studio//Call//EN', 'BEGIN:VEVENT', 'UID:' + slot + '@michaelstudio', 'DTSTAMP:' + icsStamp(Date.now()), 'DTSTART:' + icsStamp(slot), 'DTEND:' + icsStamp(end),
-        'SUMMARY:Call with Michael Studio (waiting for confirmation)', 'DESCRIPTION:Talk on ' + type + '. Michael will confirm this time on WhatsApp.', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        'SUMMARY:Call with Michael Studio (waiting for confirmation)', 'DESCRIPTION:Talk on ' + type + '. Michael will confirm this time with you.', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
       return URL.createObjectURL(new Blob([txt], { type: 'text/calendar' }));
     }
     function done(via) {
       var url = ics();
       var d = $('#bkDone', root);
       d.hidden = false; form.hidden = true;
-      d.innerHTML = '<div data-art="wave" class="bk-done-art"></div><div><h3>Request ready. Just press send.</h3>' +
-        '<p>Your message is open in ' + via + '. Press send there, and I will reply to confirm <b>' + esc(localDate(slot)) + ' at ' + esc(localTime(slot)) + '</b>.</p>' +
+      var sent = via === 'email';
+      d.innerHTML = '<div data-art="wave" class="bk-done-art"></div><div><h3>' + (sent ? 'Request sent. Thank you.' : 'Request ready. Just press send.') + '</h3>' +
+        '<p>' + (sent ? 'I got your request and will reply to confirm ' : 'Your message is open in WhatsApp. Press send there, and I will reply to confirm ') + '<b>' + esc(localDate(slot)) + ' at ' + esc(localTime(slot)) + '</b>.</p>' +
         '<a class="btn btn-glass" href="' + url + '" download="call-with-michael.ics">Add to my calendar</a> <button type="button" class="btn btn-ghost" id="bkAgain">Pick another time</button></div>';
       if (window.ART) ART.init();
       $('#bkAgain', root).addEventListener('click', function () { d.hidden = true; slot = null; renderTimes(); renderSum(); });
       d.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
     }
-    form.addEventListener('submit', function (e) {
-      e.preventDefault(); if (!valid()) return;
+    function openWa() {
       var num = String(S.whatsapp || '').replace(/\D/g, '');
-      if (!num) { $('#bkNote', root).textContent = 'WhatsApp number is missing in data.js.'; return; }
+      if (!num) { $('#bkNote', root).textContent = 'WhatsApp is not set up yet. Please use the other button.'; return false; }
       window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(message()), '_blank', 'noopener');
-      done('WhatsApp');
+      return true;
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); if (!valid(true)) return;
+      var note = $('#bkNote', root), btn = $('button[type=submit]', form), old = btn.innerHTML, f = new FormData(form);
+      var name = (f.get('name') || '').toString().trim(), contact = (f.get('contact') || '').toString().trim();
+      if (!S.email) { note.textContent = 'Email is not set up yet. Please use the WhatsApp button.'; return; }
+      btn.disabled = true; btn.innerHTML = 'Sending...'; note.textContent = '';
+      fetch('https://formsubmit.co/ajax/' + encodeURIComponent(S.email), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'Call request from ' + name + ': ' + localDate(slot) + ' ' + localTime(slot),
+          _replyto: /@/.test(contact) ? contact : undefined, _template: 'table', _captcha: 'false',
+          Name: name, 'Reach them on': contact, 'Their date': localDate(slot), 'Their time': localTime(slot) + (myTz ? ' (' + myTz.replace(/_/g, ' ') + ')' : ''),
+          'In Lagos that is': lagosDate(slot) + ', ' + lagosTime(slot) + ' ' + B.tzName, 'Talk on': type, 'About': (f.get('about') || '').toString().trim() || 'Not given',
+          Page: location.href
+        })
+      }).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (d) {
+        if (!(d && (d.success === true || d.success === 'true'))) throw new Error('not sent');
+        done('email');
+      }).catch(function () {
+        note.textContent = 'I could not send it from here. Please press "Send on WhatsApp instead".';
+      }).then(function () { btn.disabled = false; btn.innerHTML = old; });
     });
-    $('#bkMail', root).addEventListener('click', function () {
-      if (!valid()) return;
-      if (!S.email) { $('#bkNote', root).textContent = 'Email is missing in data.js.'; return; }
-      location.href = 'mailto:' + S.email + '?subject=' + encodeURIComponent('Call request: ' + localDate(slot)) + '&body=' + encodeURIComponent(message());
-      done('your email app');
+    $('#bkWa', root).addEventListener('click', function () {
+      if (!valid(false)) return;
+      if (openWa()) done('WhatsApp');
     });
 
     renderCal();
