@@ -2421,3 +2421,12 @@ body{font-size:15px;line-height:1.6}
 .cta2-side p{margin:0;color:var(--muted);font-size:1.02rem;line-height:1.6}
 .cta2-btns{display:flex;flex-wrap:wrap;gap:12px}
 @media (max-width:700px){.cta2-in{align-items:flex-start}.cta2-side{flex-basis:100%}}
+
+.form-after{margin:10px 0 0;font-size:.9rem;color:var(--muted)}.form-after a{color:var(--a2);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.form button[type=submit]:disabled{opacity:.7;cursor:wait}
+
+/* v22 real hero screenshots */
+.mk-shot{inset:auto 6% auto 6%;top:50%;transform:translateY(-50%);border-radius:1.6cqw;overflow:hidden;background:#0c0d18;box-shadow:0 3cqw 7cqw -2cqw rgba(0,0,0,.7);transition:transform .5s var(--ease)}
+.wk .proj:hover .mk-shot{transform:translateY(calc(-50% - 1.2cqw))}
+.mk-shot img{display:block;width:100%;height:auto}
+.modal-art .m-shot{position:relative;z-index:2;width:88%;height:auto;border-radius:10px;box-shadow:0 24px 60px -16px rgba(0,0,0,.7)}

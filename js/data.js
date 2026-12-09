@@ -358,6 +358,7 @@ window.SITE = {
   projects: [
     {
       title: "Alevon Green Tree Services",
+      shot: "assets/sites/alevon.webp",
       label: "Live client site · United States",
       filters: ["web", "wordpress"],
       colors: ["#10b981", "#065f46"],
@@ -368,6 +369,7 @@ window.SITE = {
     },
     {
       title: "The Empowerment Queen",
+      shot: "assets/sites/queen.webp",
       label: "Author website · memoir launch",
       filters: ["web", "book"],
       colors: ["#c8820b", "#7c2d12"],
@@ -389,6 +391,7 @@ window.SITE = {
     },
     {
       title: "PeptiKing",
+      shot: "assets/sites/peptiking.webp",
       label: "Online store · built with Next.js",
       filters: ["web"],
       colors: ["#0ea5e9", "#0c4a6e"],
@@ -399,6 +402,7 @@ window.SITE = {
     },
     {
       title: "DIFC Court Lawyers",
+      shot: "assets/sites/difc.webp", host: "difccourtlawyers.com",
       label: "Speed optimization · Dubai, UAE",
       filters: ["web", "wordpress"],
       colors: ["#0ea5e9", "#0c4a6e"],

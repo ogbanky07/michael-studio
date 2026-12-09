@@ -122,6 +122,10 @@
     const play = '<span class="wk-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>';
     const mockup = (p, i) => {
       const f = p.filters || [], t = esc(p.title), short = esc(p.title.split(' ').slice(0, 2).join(' '));
+      if (p.shot) {
+        let host = p.host || ''; if (!host) { try { host = new URL(p.url).hostname.replace(/^www\./, ''); } catch (e) {} }
+        return `<div class="mk mk-shot"><div class="mk-bar"><i></i><i></i><i></i><span>${esc(host)}</span></div><img src="${esc(p.shot)}" alt="" loading="lazy" decoding="async"></div>`;
+      }
       if (p.poster || p.image) return `<img class="wk-img" src="${esc(p.poster || p.image)}" alt="" loading="lazy" decoding="async">${p.video ? play : ''}`;
       if (f.includes('web')) {
         let host = ''; try { host = new URL(p.url).hostname.replace(/^www\./, ''); } catch (e) {}
@@ -574,7 +578,7 @@
       cur = (i + projects.length) % projects.length;
       const p = projects[cur];
       $('#mArt').style.background = p.poster ? `linear-gradient(180deg,rgba(5,6,22,.1),rgba(5,6,22,.55)),url(${p.poster}) center/cover` : `linear-gradient(135deg,${p.colors[0]},${p.colors[1]})`;
-      $('#mArt').innerHTML = `<span class="proj-ico">${ic(p.icon || 'layout')}</span>`;
+      $('#mArt').innerHTML = p.shot ? `<img class="m-shot" src="${esc(p.shot)}" alt="Home page of ${esc(p.title)}">` : `<span class="proj-ico">${ic(p.icon || 'layout')}</span>`;
       $('#mLabel').textContent = p.label;
       $('#mTitle').textContent = p.title;
       $('#mText').textContent = p.text;
@@ -758,16 +762,38 @@
       if (bad) { say('Please fill in the highlighted fields.', 'err'); return; }
       const needs = $$('.chip-opt.on').map((c) => c.textContent).join(', ') || 'Not sure yet';
       const text = `Hi Michael, I'm ${name}.\nWhat I need: ${needs}\n${link ? 'My current site: ' + link + '\n' : ''}About my project: ${msg}\nMy email: ${email}`;
-      if (waNum) {
-        window.open(waLink(text), '_blank', 'noopener');
-        say('Opening WhatsApp. Just press send and I will reply soon.', 'ok');
-        toast('Opening WhatsApp...');
-      } else if (S.email) {
-        location.href = `mailto:${S.email}?subject=${encodeURIComponent('New project request from ' + name)}&body=${encodeURIComponent(text)}`;
-        say('Opening your email app. Just press send.', 'ok');
-      } else {
-        say('Contact details are not set up yet. Add your WhatsApp number or email in js/data.js.', 'err');
-      }
+      const btn = $('button[type=submit]', f), old = btn.innerHTML;
+      const old2 = $('#formAfter'); if (old2) old2.remove();
+      /* fallback if the email service cannot be reached: the old way, through WhatsApp or the email app */
+      const fallback = () => {
+        if (waNum) { window.open(waLink(text), '_blank', 'noopener'); say('I could not send it from here, so I opened WhatsApp. Just press send and I will reply soon.', 'ok'); }
+        else if (S.email) { location.href = `mailto:${S.email}?subject=${encodeURIComponent('New project request from ' + name)}&body=${encodeURIComponent(text)}`; say('Opening your email app. Just press send.', 'ok'); }
+        else say('Something went wrong. Please try again in a moment.', 'err');
+      };
+      if (f.elements._honey && f.elements._honey.value) { say('Thank you. Your message was sent.', 'ok'); return; }
+      if (!S.email) { fallback(); return; }
+      btn.disabled = true; btn.innerHTML = 'Sending...'; say('', '');
+      fetch('https://formsubmit.co/ajax/' + encodeURIComponent(S.email), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'New project request from ' + name,
+          _replyto: email, _template: 'table', _captcha: 'false',
+          Name: name, Email: email, 'What they need': needs, 'Their current site': link || 'Not given', 'About the project': msg,
+          Page: location.href
+        })
+      }).then((r) => r.json().catch(() => ({}))).then((d) => {
+        const ok = d && (d.success === true || d.success === 'true');
+        if (!ok) throw new Error('not sent');
+        say('Thank you, ' + name.split(' ')[0] + '. Your message is sent and I will reply by email soon.', 'ok');
+        toast('Message sent');
+        f.reset(); $$('.chip-opt.on').forEach((c) => { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
+        if (waNum) {
+          const p = document.createElement('p'); p.id = 'formAfter'; p.className = 'form-after';
+          p.innerHTML = `Want a faster answer? <a href="${waLink(text)}" target="_blank" rel="noopener">Send the same message on WhatsApp</a>`;
+          note.after(p);
+        }
+      }).catch(() => fallback()).finally(() => { btn.disabled = false; btn.innerHTML = old; });
     });
   }
 
