@@ -411,6 +411,17 @@ window.SITE = {
       tags: ["WordPress", "Speed", "Core Web Vitals", "Legal"]
     },
     {
+      title: "Robin Hood Mortgages",
+      shot: "assets/sites/robinhood.webp",
+      label: "Mortgage broker website · Nottingham, UK",
+      filters: ["web"],
+      colors: ["#0f766e", "#134e4a"],
+      icon: "layout",
+      text: "A first-time buyer page for a mortgage broker in Nottingham. It puts the phone number up front, walks buyers through the ten steps from the first call to getting the keys, and ends with an appointment request form, so a nervous first-time buyer can see what happens next and book a call.",
+      tags: ["Service page", "Mortgage broker", "Appointment form", "UK"],
+      url: "https://robinhoodmortgages.co.uk/first-time-buyer/"
+    },
+    {
       title: "KHA by Pancha Elements",
       label: "Go-to-market strategy · India",
       filters: ["growth"],
