@@ -2181,52 +2181,51 @@ body{font-size:15px;line-height:1.6}
 }
 
 /* =====================================================================
-   v17 THE HOUSE MENU BUTTON: a little house, the door opens, then the menu
+   v23 THE ORBIT MENU BUTTON: the word Menu in a round button,
+   every page icon circles around it. Same place as before.
    ===================================================================== */
-#burger.hs-on .bg-l{display:none}
-#burger.hs-on::before{display:none}
-#burger.hs-on{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:0;border:0;background:none;box-shadow:none;border-radius:0;animation:none;-webkit-backdrop-filter:none;backdrop-filter:none;cursor:pointer}
-#burger.hs-on .hs{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 10px 18px rgba(80,60,200,.45));transition:transform .5s cubic-bezier(.34,1.5,.5,1)}
-#burger.hs-on::after{content:"Menu";position:relative;padding:5px 14px 5px;border-radius:999px;background:var(--grad);color:#fff;font:700 .74rem/1 var(--f-head);letter-spacing:.04em;box-shadow:0 8px 18px -8px rgba(124,92,255,.9)}
-#burger.hs-on[aria-expanded="true"]::after{content:"Close"}
-.hs-aura{animation:hsAura 3.2s ease-in-out infinite;transform-origin:50px 62px}
-@keyframes hsAura{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.06)}}
-.hs-win{animation:hsGlow 3.4s ease-in-out infinite}
-@keyframes hsGlow{0%,100%{opacity:.78}45%{opacity:1}50%{opacity:.7}55%{opacity:1}}
-.hs-smk{opacity:0;animation:hsSmoke 3.6s ease-out infinite}
-.hs-smk.s2{animation-delay:1.2s}.hs-smk.s3{animation-delay:2.4s}
-@keyframes hsSmoke{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:.8}100%{opacity:0;transform:translate(9px,-18px) scale(1.7)}}
-.hs-in{opacity:.3;transition:opacity .5s}
-.hs-spill{opacity:0;transition:opacity .5s .15s}
-.hs-door{transform-box:fill-box;transform-origin:0 50%;transition:transform .62s cubic-bezier(.45,0,.2,1);transform:perspective(160px) rotateY(0deg);animation:hsKnock 6s ease-in-out infinite}
-@keyframes hsKnock{0%,86%,100%{transform:perspective(160px) rotateY(0)}90%{transform:perspective(160px) rotateY(-22deg)}94%{transform:perspective(160px) rotateY(0)}97%{transform:perspective(160px) rotateY(-12deg)}}
-#burger.hs-on:hover .hs{transform:translateY(-4px) scale(1.07)}
-#burger.hs-on:hover .hs-door,#burger.hs-on:focus-visible .hs-door{animation:none;transform:perspective(160px) rotateY(-38deg)}
-#burger.hs-on:hover .hs-in,#burger.hs-on:hover .hs-spill{opacity:.8}
-#burger.hs-on.door-open .hs-door,#burger.hs-on[aria-expanded="true"] .hs-door{animation:none;transform:perspective(160px) rotateY(-112deg)}
-#burger.hs-on.door-open .hs-in,#burger.hs-on[aria-expanded="true"] .hs-in{opacity:1}
-#burger.hs-on.door-open .hs-spill,#burger.hs-on[aria-expanded="true"] .hs-spill{opacity:1}
-#burger.hs-on.door-open .hs{transform:scale(1.1)}
-#burger.hs-on:focus-visible{outline:2px solid var(--a2);outline-offset:6px;border-radius:14px}
+#burger.om-on .bg-l,#burger.om-on::before,#burger.om-on::after{display:none!important}
+.nav .nav-actions #burger.om-on{--omw:116px;--core:56px;--orb:43px;--bub:28px;position:relative;display:block!important;width:var(--omw);height:var(--omw);min-width:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;animation:none;color:inherit;cursor:pointer;overflow:visible;-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-tap-highlight-color:transparent}
+#burger.om-on:hover,#burger.om-on[aria-expanded="true"]:hover{transform:none}
+.om{position:absolute;left:50%;top:50%;width:var(--omw);height:var(--omw);margin:calc(var(--omw) / -2) 0 0 calc(var(--omw) / -2);display:block;pointer-events:none;transition:transform .45s cubic-bezier(.34,1.5,.5,1)}
+#burger.om-on:hover .om{transform:scale(1.06)}
+.om-track{position:absolute;left:50%;top:50%;width:calc(var(--orb) * 2);height:calc(var(--orb) * 2);margin:calc(var(--orb) * -1) 0 0 calc(var(--orb) * -1);border-radius:50%;border:1px dashed color-mix(in srgb,var(--a2) 38%,transparent)}
+.om-ring{position:absolute;inset:0;animation:omSpin 28s linear infinite}
+.om-i{position:absolute;left:50%;top:50%;width:var(--bub);height:var(--bub);margin:calc(var(--bub) / -2) 0 0 calc(var(--bub) / -2);transform:rotate(var(--a)) translateY(calc(var(--orb) * -1)) rotate(calc(var(--a) * -1))}
+.om-i>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:color-mix(in srgb,var(--bg) 86%,transparent);border:1px solid hsl(var(--h) 90% 62% / .55);color:hsl(var(--h) 92% 68%);box-shadow:0 6px 14px -6px hsl(var(--h) 90% 55% / .75);animation:omSpin 28s linear infinite reverse}
+[data-theme="light"] .om-i>span{background:rgba(255,255,255,.92);color:hsl(var(--h) 78% 44%)}
+.om-i svg{width:calc(var(--bub) * .55);height:calc(var(--bub) * .55)}
+@keyframes omSpin{to{transform:rotate(360deg)}}
+.om-core{position:absolute;left:50%;top:50%;width:var(--core);height:var(--core);margin:calc(var(--core) / -2) 0 0 calc(var(--core) / -2);border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;box-shadow:0 12px 28px -8px rgba(124,92,255,.95),inset 0 0 0 1px rgba(255,255,255,.28)}
+.om-core::after{content:"Menu";font:700 .8rem/1 var(--f-head);letter-spacing:.02em}
+#burger[aria-expanded="true"] .om-core::after{content:"Close"}
+.om-core::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(124,92,255,.55);animation:omPulse 2.8s ease-out infinite}
+@keyframes omPulse{70%,100%{box-shadow:0 0 0 14px rgba(124,92,255,0)}}
+#burger.om-on:focus-visible{outline:2px solid var(--a2);outline-offset:-4px;border-radius:50%}
+.om-t{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translate(-50%,4px) scale(.92);padding:5px 11px;border-radius:999px;background:hsl(var(--h) 70% 18% / .96);border:1px solid hsl(var(--h) 90% 62% / .6);color:#fff;font:700 .72rem/1 var(--f-head);font-style:normal;letter-spacing:.02em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.34,1.5,.5,1);z-index:5;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
+[data-theme="light"] .om-t{background:#1b1740}
+.om-i.below .om-t{bottom:auto;top:calc(100% + 7px);transform:translate(-50%,-4px) scale(.92)}
+@media (hover:hover) and (pointer:fine){
+  .om-i>span{pointer-events:auto;cursor:pointer;transition:scale .25s cubic-bezier(.34,1.5,.5,1),box-shadow .25s}
+  #burger:hover .om-ring,#burger:hover .om-i>span{animation-play-state:paused}
+  .om-i>span:hover{scale:1.22;z-index:6;box-shadow:0 8px 20px -4px hsl(var(--h) 90% 55% / .9)}
+  .om-i>span:hover .om-t{opacity:1;transform:translate(-50%,0) scale(1)}
+  .om-i:hover{z-index:6}
+}
 @media (min-width:901px){
-  .nav .nav-actions #burger.hs-on{width:96px;min-width:0;height:auto;padding:0;border-radius:0;background:none;box-shadow:none;animation:none;color:inherit}
-  #burger.hs-on:hover,#burger.hs-on[aria-expanded="true"]:hover{transform:none}
-  .mnav{clip-path:circle(0 at calc(100% - 70px) calc(50% + 14px))}
-  .mnav.open{clip-path:circle(150% at calc(100% - 70px) calc(50% + 14px))}
+  .mnav{clip-path:circle(0 at calc(100% - 80px) 50%)}
+  .mnav.open{clip-path:circle(150% at calc(100% - 80px) 50%)}
 }
 @media (max-width:900px){
-  #burger.hs-on{display:flex!important;flex-direction:row;align-items:center;justify-content:center;gap:3px;width:auto;height:50px;padding:0 4px 0 2px}
-  #burger.hs-on .hs{width:38px;height:auto;flex:none}
-  #burger.hs-on::after{order:-1;padding:5px 9px;font-size:.64rem}
-}
-@media (max-width:380px){
-  #burger.hs-on::after{display:none}
-  #burger.hs-on .hs{width:46px}
+  .nav .nav-actions #burger.om-on{--omw:76px;--core:38px;--orb:28px;--bub:20px;display:block!important;width:44px;height:44px;flex:none}
+  .om-core::after{font-size:.62rem}
+  .mnav{clip-path:circle(0 at calc(100% - 38px) 38px)}
+  .mnav.open{clip-path:circle(150% at calc(100% - 38px) 38px)}
 }
 @media (max-width:340px){.nav .logo-text{display:none}}
 @media (prefers-reduced-motion:reduce){
-  .hs-aura,.hs-win,.hs-smk,.hs-door{animation:none!important}
-  .hs-door,.hs-in,.hs-spill,#burger.hs-on .hs{transition:none!important}
+  .om-ring,.om-i>span,.om-core::before{animation:none!important}
+  .om,.om-core{transition:none!important}
 }
 
 /* featured card: real numbers instead of one lone review */
